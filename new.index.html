@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My movie shelf</title>
+<meta name="theme-color" content="#160c14">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Figtree:wght@400;600;700;800&display=swap">
+<style>
+:root{--bg:#160c14;--panel:#261722;--line:#4a3543;--ink:#fff4ec;--soft:#cdb6c0;--hot:#ff5d52;--mint:#7fe0cf;--lent:#ffd9a0;--dis:"Big Shoulders Display",Impact,"Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:100px}
+.in{max-width:1080px;margin:auto;padding-inline:16px}
+h1,h2,h3{font-family:var(--dis);font-weight:900;line-height:1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit;min-height:44px;border-radius:12px}
+button{cursor:pointer;border:0;background:#3a2634;padding:8px 16px;font-weight:700}
+button.go{background:var(--hot);color:#22060a}
+button:disabled{opacity:.45;cursor:default}
+input,select,textarea{width:100%;border:1px solid var(--line);background:#1e121b;padding:8px 12px}
+input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--hot);flex:none}
+a{color:inherit;font-weight:600}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.art{display:block;aspect-ratio:.633;position:relative;overflow:hidden;border-radius:6px 8px 8px 6px;container-type:inline-size;background:var(--s,#c8203a);color:#fff;box-shadow:0 10px 22px -8px #000c,0 0 0 1px #ffffff14}
+.art>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.art>img{position:absolute;left:0;bottom:0;width:100%;height:calc(100% - max(8cqw,9px));object-fit:cover;background:#1e121b}
+.art.sb{border-radius:5px;box-shadow:0 0 0 2px #aeb6bf,0 0 0 3px #5c646d,0 12px 24px -6px #000d}.art.sb>i{background:linear-gradient(100deg,#8d969f,#f4f7f9 28%,#a9b2bb 52%,#eef2f5 74%,#868f98);color:#15181c;letter-spacing:.02em}.art.sb::after{background:linear-gradient(112deg,#fff0 30%,#ffffff4d 41%,#ffffff12 48%,#fff0 56%),linear-gradient(90deg,#fff5 0,#fff0 2%,#fff0 98%,#0006)}.art.sl{border-radius:2px;outline:2px solid #fff4ec;outline-offset:2px;margin:4px;width:auto}.art.sl::after{background:linear-gradient(118deg,#ff9ad52e 0 18%,#8ff0ff33 30%,#fff6a82e 42%,#fff0 55%),linear-gradient(90deg,#fff3 0,#fff0 2%)}.art.bx{box-shadow:4px 3px 0 -1px #8a6f7e,4px 3px 0 0 #160c14,8px 6px 0 -2px #5d4654,8px 6px 0 -1px #160c14,0 14px 24px -6px #000c;margin-right:8px}.qd{position:absolute;inset:max(8cqw,9px) 0 0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:1px;background:#160c14}.qd img{width:100%;height:100%;object-fit:cover}
+.art>i{position:absolute;inset:0 0 auto;height:8cqw;min-height:9px;background:var(--f);z-index:2;font:800 max(5.4cqw,7px)/1 Figtree,sans-serif;display:flex;align-items:center;justify-content:center}
+.art>b{position:absolute;inset:12cqw 6cqw auto;font-family:var(--dis);font-weight:900;line-height:.9;text-transform:uppercase;text-align:center;text-shadow:0 .04em .12em #0008}
+.art.low>b{inset:auto 6cqw 9cqw}
+.art::after{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(90deg,#0007 0,#fff3 2.5%,#0000 6%),linear-gradient(115deg,#ffffff26 0 24%,#fff0 24.5%);pointer-events:none}
+header{padding:22px 0 14px}
+.top{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:14px}
+h1{font-size:clamp(42px,11vw,64px)}#count{color:var(--soft);font-weight:600;text-align:right}
+#count{margin-left:auto}#gear{width:46px;height:46px;padding:0;border-radius:50%;flex:none}#gear svg{width:24px;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;vertical-align:middle}
+#q{font-size:17px;min-height:52px;background:var(--panel);border-color:transparent;border-radius:16px;padding-inline:18px}
+#hero{border-radius:22px;padding:18px;display:grid;grid-template-columns:128px minmax(0,1fr);gap:18px;align-items:center;margin-bottom:18px;position:relative;overflow:hidden;background:linear-gradient(90deg,#160c14aa,#160c1466),var(--s)}
+#hero .art{cursor:pointer}#hero h2{font-size:clamp(28px,7.5vw,46px);margin:2px 0 6px;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}#hero p{margin:0 0 12px;font-size:15px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}#hero small{font-weight:700;font-size:14px}
+#hero div>button{margin:0 6px 6px 0;padding:8px 13px}
+@media(min-width:700px){#hero{grid-template-columns:200px minmax(0,1fr);padding:28px;gap:30px}}
+</style>
+<main class="in">
+<header><div class="top"><h1 id="ttl">My movies</h1><div id="count" aria-live="polite"></div><button id="gear" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.500v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100"/></svg></button></div>
+<input id="q" type="search" placeholder="Search title, actor, director, shelf" aria-label="Search movies" autocomplete="off"></header>
+<div id="bkB" hidden role="status"><p id="bkT"></p><button class="go" id="bkY">Back up now</button><button id="bkL">Later</button></div>
+<section id="hero" hidden aria-label="Suggestion for tonight"></section>
+<style>
+.row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:3px;margin:0 -3px 10px}.row button{flex:none;border-radius:22px;padding:6px 16px;min-height:44px}
+.on,.row [aria-pressed=true]{background:var(--ink);color:#22101c}
+.tool{display:flex;gap:8px;align-items:center;margin-bottom:16px}.tool select{flex:1}.tool button{flex:none}
+#by{background:var(--mint);color:#0d2b27;margin-bottom:12px}
+#wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:20px 12px}
+@media(min-width:700px){#wall{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:28px 20px}}
+.c{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0;background:none;text-align:left;font-weight:400;border-radius:8px;position:relative}
+.c strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.2;margin-top:9px}.c small{font-size:13px;color:var(--soft);display:block;line-height:1.35}.c em{font-style:normal;color:var(--lent);font-weight:700}
+.c u{position:absolute;right:6px;bottom:6px;z-index:4;width:26px;height:26px;border-radius:50%;background:var(--mint);display:grid;place-items:center}.c u svg{width:15px;stroke:#0d2b27;stroke-width:3;fill:none}
+.sel .c .art{opacity:.5}.sel .c.x .art{opacity:1;outline:4px solid var(--hot)}
+.c .edl{display:block;color:var(--mint);font-weight:700}
+#wall.list{display:block}.list .c{display:grid;grid-template-columns:54px minmax(0,1fr);gap:14px;width:100%;align-items:center;padding:9px 0;border-top:1px solid #35232f;border-radius:0}.list .c strong{margin:0;font-size:17px}.list .c u{right:3px;bottom:3px;width:20px;height:20px}.list .art>b{display:none}
+#empty{padding:36px 0;text-align:center}#empty h2{font-size:38px;margin-bottom:8px}#empty p{margin:0 auto 18px;max-width:44ch;color:var(--soft)}
+#more{display:block;margin:22px auto}
+#fold{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.f{background:var(--panel);border-radius:18px;padding:14px;text-align:left;display:grid;gap:12px;align-content:space-between}.f span.fan{display:flex;height:104px;padding-left:4px}.f .fan .art{width:72px;flex:none;margin-right:-34px;align-self:start}.f .fan .art:nth-child(2){transform:translateY(5px) rotate(4deg);z-index:-0}.f b.n{font:900 24px/1 var(--dis);overflow-wrap:anywhere}.f small{color:var(--soft);font-weight:600;display:block}
+.big{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}.big div,.card{background:var(--panel);border-radius:18px;padding:16px}.big b{display:block;font:900 clamp(36px,10vw,56px)/1 var(--dis)}.big div{font-size:14px;color:var(--soft)}.big b{color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}.card h3{font-size:26px;margin-bottom:12px}
+.b{display:grid;grid-template-columns:96px minmax(0,1fr) 30px;gap:10px;align-items:center;font-size:15px;margin-bottom:8px}.b i{display:block;height:14px;border-radius:7px;background:var(--hot);min-width:6px}.b span:last-child{text-align:right;font-weight:700}
+.foot{padding:26px 0 0;color:var(--soft);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+</style>
+<div class="row" id="bar"></div>
+<button id="by" hidden></button>
+<div class="tool" id="tool"><select id="sort" aria-label="Sort by"><option value="title">A to Z</option><option value="new">Newest added</option><option value="year">Newest release</option><option value="old">Oldest release</option><option value="stars">My rating</option><option value="mins">Shortest first</option></select><button id="look">List</button><button id="selB">Select</button></div>
+<div id="wall"></div><div id="fold" hidden></div><div id="stat" hidden></div>
+<div id="empty"><h2>Opening your shelf</h2><p>One moment.</p></div>
+<button id="more" hidden>Show more</button>
+<div class="foot"><button id="fill" hidden></button><span id="note" role="status"></span></div>
+</main>
+<style>
+nav{position:fixed;inset:auto 0 0;z-index:5;background:#22141ef5;border-top:1px solid #3d2a37;padding:6px 8px 10px}nav div{max-width:560px;margin:auto;display:grid;grid-template-columns:1fr 1fr 72px 1fr 1fr;align-items:center}
+nav button{background:none;color:var(--soft);font-size:13px;padding:4px;display:grid;justify-items:center;gap:2px;min-height:52px}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}nav [aria-current=page]{color:var(--ink)}nav [aria-current=page] svg{stroke:var(--hot)}
+#add{width:60px;height:60px;border-radius:50%;background:var(--hot);color:#22060a;justify-self:center;margin-top:-22px;place-items:center;box-shadow:0 6px 18px #000a}#add svg{width:30px;height:30px;stroke-width:3}
+#selP{position:fixed;inset:auto 0 0;z-index:6;background:var(--panel);border-top:1px solid var(--line);padding:12px 16px 16px}#selP>div{max-width:760px;margin:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}#selP b{width:100%}#selP button{padding:8px 12px}
+</style>
+<nav aria-label="Sections"><div>
+<button data-tab="movies"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/></svg>Movies</button>
+<button data-tab="browse"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Browse</button>
+<button id="add" disabled aria-label="Add movies"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+<button data-tab="wish"><svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg>Wish list</button>
+<button data-tab="stats"><svg viewBox="0 0 24 24"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg>Stats</button>
+</div></nav>
+<div id="selP" hidden><div><b id="selN"></b><button data-b="seen">Watched</button><button data-b="loc">Set shelf</button><button data-b="format">Set format</button><button data-b="steel">Steelbook</button><button data-b="slip">Slipcover</button><button data-b="del">Delete</button><button data-b="done" class="go">Done</button></div>
+<div id="selF" hidden style="margin-top:10px"><input id="selL" list="locs" placeholder="Living room, shelf 2" aria-label="Shelf" style="flex:1"><select id="selK" aria-label="Format" style="flex:1"><option>Blu-ray</option><option>4K</option><option>DVD</option><option>Other</option></select><button class="go" id="selGo">Apply</button></div></div>
+
+<style>
+dialog{width:min(560px,100vw);max-width:100vw;max-height:94dvh;border:0;border-radius:22px;background:var(--panel);color:var(--ink);padding:20px;overflow:auto}
+dialog::backdrop{background:#0a0408cc}
+dialog>h2{font-size:36px;margin-bottom:14px}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:12px}label input,label select,label textarea{font-weight:400;font-size:16px;margin-top:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.chk{display:flex;align-items:center;gap:10px;font-size:16px;min-height:44px}.chk input{margin:0}
+.end{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px}.end .l{margin-right:auto}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:16px}.tabs button{padding:8px 4px}.tabs button[aria-pressed=true]{background:var(--ink);color:#22101c}
+.hint{color:var(--soft);font-size:15px;margin:0 0 12px}
+#file,#shot,#eShot,#artFile{padding:10px}.ar{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;margin-bottom:14px}a{color:inherit;font-weight:600}
+.a{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}.a img{width:90px;aspect-ratio:.78;object-fit:cover;border-radius:4px}.a div{display:flex;gap:8px;margin-top:8px}.a div button{flex:1;padding:4px}
+#cam{position:relative;background:#000;border-radius:8px;overflow:hidden;margin-bottom:12px}#cam video{display:block;width:100%;height:300px;object-fit:cover}#cam::after{content:"";position:absolute;inset:90px 8% auto;height:120px;border:3px solid var(--lent);border-radius:8px}#cam.hit::after{border-color:#3ddc6b;background:#3ddc6b55}
+#cst{position:absolute;inset:auto 0 0;margin:0;padding:10px 12px;background:#000c;color:#fff;font-weight:700;text-align:center}#torch{position:absolute;top:10px;right:10px;background:#000a;color:#fff;border-color:#fff}
+#codes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.fd{background:#1f4d46!important}.nf{outline:2px solid #ffb02e;outline-offset:-2px}#codes button{font-size:14px;padding:4px 10px}
+.typ{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}.typ button{margin-bottom:12px}
+.r{display:grid;grid-template-columns:22px minmax(0,1fr) 74px;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.r>div{grid-column:2/4;display:flex;gap:10px;align-items:center}.r select{width:112px;flex:none;padding:6px 8px}.r select.gs{border:2px solid var(--lent)}.r p{margin:0;font-size:13px;line-height:1.35;color:var(--soft)}.r>div{flex-wrap:wrap}.r p{flex:1 1 100%}.r p:empty{display:none}.r .edi{flex:1 1 150px;width:auto;padding:6px 10px}.r .thm{height:72px;border-radius:4px;background:#fff}.r .sbk{display:flex;align-items:center;gap:8px;margin:0;font-weight:400;font-size:15px}.r .sbk input{margin:0;width:22px;padding:0}
+.r p b{color:var(--lent)}
+.warn{display:block;color:var(--lent);font-weight:700;font-size:14px;line-height:1.3;margin:6px 0 0}.r input:not([type=checkbox]){padding:8px}
+#toast{position:fixed;inset:auto 16px 96px;margin:auto;width:fit-content;max-width:calc(100vw - 32px);background:var(--ink);color:#22101c;border-radius:8px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;z-index:9}
+#toast button{background:transparent;color:inherit;border-color:currentColor}
+#dDet{padding:0}#dT{padding:30px 20px 18px;text-align:center;background:linear-gradient(#0000 40%,var(--panel)),var(--s);position:relative}#dT .art{width:min(210px,54vw);margin:0 auto 18px}#dT h2{font-size:clamp(34px,9vw,48px);overflow-wrap:anywhere}#dT p{margin:8px 0 0;font-weight:600}
+#dX{position:sticky;top:10px;float:right;margin:10px 10px -60px 0;z-index:6;width:44px;padding:0;border-radius:50%;background:#160c14cc}#dX svg{width:20px;stroke:currentColor;stroke-width:3;vertical-align:middle}
+#dB{padding:0 20px 20px}#dB h3{font-size:22px;margin:18px 0 8px}#dB>p{margin:0 0 6px}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px 10px;margin-bottom:12px}.pg button{padding:0;background:none;text-align:left;font-weight:600;font-size:13px;line-height:1.25;border-radius:6px;display:flex;flex-direction:column;justify-content:flex-start;gap:5px}.pg img,.pg .no{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:6px;background:#3a2634;display:grid;place-items:center;text-align:center;font-size:13px}.pg .no{padding:6px}h1{white-space:nowrap}.pg small{color:var(--soft);font-weight:400}.own{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.own .pick{display:grid;place-items:center;background:#3a2634;border-radius:12px;min-height:44px;padding:8px 16px;font-size:16px;font-weight:700;margin:0;cursor:pointer;position:relative}.own .pick input{position:absolute;opacity:0;inset:0;width:100%;min-height:0;margin:0}.own .pick:focus-within{outline:3px solid var(--mint)}
+#dVo h3{font-size:24px;margin:16px 0 10px}#dVo .p .on{background:var(--mint);color:#0d2b27}#voS button.on{background:none;color:var(--ink);outline:4px solid var(--mint);outline-offset:3px}
+#bkB{background:#3a2634;border-radius:18px;padding:14px 16px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}#bkB p{flex:1 1 200px;margin:0;font-weight:600}
+#cam.own2::after{border-color:#ffb02e;background:#ffb02e66}#cam.own2 #cst{background:#ffb02e;color:#22101c}.r p b.ow{color:#ffb02e}
+.art .pt{position:absolute;left:0;bottom:7cqw;z-index:4;background:#fff4ec;color:#22101c;font:900 max(11cqw,12px)/1 var(--dis);text-decoration:none;text-transform:uppercase;padding:2.4cqw 5cqw 2cqw 4cqw;border-radius:0 5px 5px 0;max-width:92%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 6px #0008}.art .ph{position:absolute;inset:max(8cqw,9px) 0 0;overflow:hidden;background:#160c14}.art .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;aspect-ratio:auto;border-radius:0}.art .ph .bl{object-fit:cover;filter:blur(14px) brightness(.6);transform:scale(1.2)}
+.pg .in{display:block;width:100%}.spt{background:#fff4ec;color:#22101c}.sbt{background:linear-gradient(100deg,#8d969f,#f4f7f9 28%,#a9b2bb 52%,#eef2f5 74%,#868f98)!important;color:#15181c}.pg .in .art{width:auto}.pg .in .art>img{aspect-ratio:auto;border-radius:0}.pg .y{color:var(--mint);font-weight:700}summary{cursor:pointer;min-height:44px;padding-top:10px;color:var(--soft)}
+#dT .edt{color:var(--mint);font-weight:800;margin-top:6px}
+.st{display:flex;justify-content:center;margin-bottom:12px}.st button{background:none;padding:4px;min-width:46px}.st svg{width:32px;fill:#4a3543;display:block}.st .y svg{fill:var(--hot)}
+.q{display:grid;grid-template-columns:1fr 1fr;gap:8px}.q .y{background:var(--mint);color:#0d2b27}
+.p{display:flex;flex-wrap:wrap;gap:8px}.p button{border-radius:22px;font-weight:600;padding:6px 14px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:18px 0}dt{color:var(--soft)}dd{margin:0;text-align:right;overflow-wrap:anywhere}
+</style>
+<dialog id="dAdd" aria-labelledby="hAdd"><h2 id="hAdd">Add discs</h2>
+<div id="step1">
+<div class="tabs"><button data-t="one">Search</button><button data-t="upc">Barcode</button><button data-t="list">List</button></div>
+<div id="tUpc"><p class="hint">Scan as many as you like. They fill in by themselves while you scan, and you check the titles before saving. Green means found, a yellow outline means no database has it.</p>
+<div id="cam" hidden><video id="vid" muted playsinline autoplay></video><button id="torch" hidden>Light</button><p id="cst" role="status"></p></div>
+<button id="live" style="width:100%;margin-bottom:12px">Start live scanner</button>
+<label>Or photos of barcodes, one per photo<input id="shot" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
+<div class="typ"><label>Or type the number<input id="uNum" inputmode="numeric" maxlength="13" autocomplete="off"></label><button id="uAdd">Add</button></div>
+<p class="hint" id="upS" role="status"></p><div id="codes"></div></div>
+<div id="tList"><label>One movie per line<textarea id="paste" rows="7" placeholder="Title (year)"></textarea></label></div>
+<div id="tOne"><label>Movie title<input id="oTitle" type="search" autocomplete="off" placeholder="Start typing"></label><div id="tmR" class="pg"></div>
+<button id="mkBox" class="wide">Add this as a box set</button>
+<details><summary>Not on TMDB? Add it by hand</summary><p class="hint" style="margin:4px 0 0">Uses the title you typed. Next you can add your own details and cover photo.</p><div class="two" style="margin-top:10px"><label>Year<input id="oYear" inputmode="numeric" maxlength="4"></label><label>Genre<input id="oGenre"></label></div><button id="hand" style="margin-bottom:12px">Add by hand</button></details></div>
+<div class="two"><label>Format<select id="bFmt"><option>Blu-ray</option><option>4K</option><option>DVD</option><option>Other</option></select></label><label>Where it lives<input id="bLoc" list="locs" placeholder="Living room, shelf 2"></label></div>
+<label class="chk"><input type="checkbox" id="bSteel">Steelbook</label><label class="chk"><input type="checkbox" id="bSlip">Has its slipcover</label><label class="chk"><input type="checkbox" id="bWish">Put these on my wish list, I don't own them yet</label><p class="hint" id="msg" role="status"></p>
+<div class="end"><button data-x>Close</button><button id="upStop" hidden>Type the rest myself</button><button class="go" id="next">Look up</button></div></div>
+<div id="step2" hidden><p class="hint" id="rNote"></p><div id="rows"></div>
+<div class="end" style="margin-top:14px"><button id="back" class="l">Back</button><button class="go" id="saveAll">Add</button></div></div>
+</dialog>
+
+<dialog id="dEd" aria-labelledby="hEd"><h2 id="hEd">Edit disc</h2><form id="fEd">
+<div class="ar"><div id="eArt"></div><div><button type="button" class="go wide" id="ePo">Choose poster</button><button type="button" class="wide" id="eFx">Wrong movie? Find it</button></div></div>
+<div class="own"><button type="button" id="eCam" data-cam="one">Take cover photo</button><label class="pick">Choose photo<input id="eShot" type="file" accept="image/jpeg,image/png,image/webp"></label><button type="button" id="eNoP" hidden>Remove my photo</button></div>
+<label>Title<input id="eTitle" required></label><label>Edition<input id="eEd" placeholder="Ultimate Collector's Edition"></label>
+<div class="two"><label>Year<input id="eYear" inputmode="numeric" maxlength="4"></label><label>Format<select id="eFmt"><option>Blu-ray</option><option>4K</option><option>DVD</option><option>Other</option></select></label>
+<label>Genre<input id="eGenre"></label><label>Where it lives<input id="eLoc" list="locs"></label></div>
+<label>Director<input id="eDir" placeholder="Separate names with commas"></label><label>Cast<input id="eCast" placeholder="Separate names with commas"></label><label>Runtime in minutes<input id="eMins" inputmode="numeric" maxlength="3"></label><label>Description<textarea id="ePlot" rows="3"></textarea></label>
+<label>Lent to<input id="eLent" placeholder="Leave blank if it's home"></label>
+<label>Notes<textarea id="eNotes" rows="2"></textarea></label>
+<label class="chk"><input type="checkbox" id="eSteel">Steelbook</label><label class="chk"><input type="checkbox" id="eSlip">Has its slipcover</label><label class="chk"><input type="checkbox" id="eSeen">Watched</label>
+<div class="end"><button type="button" class="l" id="del">Delete</button><button type="button" data-x>Cancel</button><button class="go">Save</button></div></form></dialog>
+
+<style>.wide{width:100%;margin-bottom:12px}#dSet h3{font-size:24px;margin:22px 0 8px}#dSet p{color:var(--soft);font-size:15px;margin:0 0 12px}#dSet .p{margin-bottom:12px}</style>
+<dialog id="dPo" aria-labelledby="hPo"><h2 id="hPo">Choose poster</h2><label id="poL">Title<input id="poQ" type="search" autocomplete="off"></label><p class="hint" id="poM" role="status"></p><div id="poG" class="pg"></div><div class="end"><button data-x>Close</button></div></dialog>
+<style>#dCo{width:100vw;height:100dvh;max-height:100dvh;border-radius:0;padding:0;background:#0d070b;overflow:hidden}#dCo[open]{display:flex;flex-direction:column}#dCo>p{margin:0;padding:14px 16px;text-align:center;font-weight:600}#coS{flex:1;min-height:0;margin:0 14px;display:grid;place-items:center;overflow:hidden}#coC{touch-action:none;display:block}#dCo .end{padding:14px 16px 22px;margin:0}</style>
+<dialog id="dCo" aria-label="Fix corners"><p>Drag each dot to a corner of the case.</p><div id="coS"><canvas id="coC"></canvas></div><div class="end"><button class="l" id="coX">Cancel</button><button id="coA">Find edges</button><button class="go" id="coD">Use this</button></div></dialog>
+<style>
+.wide{width:100%;margin-bottom:12px;min-height:52px}
+#dCam{width:100vw;height:100dvh;max-height:100dvh;border-radius:0;padding:0;background:#000;color:#fff;overflow:hidden}#dCam[open]{display:flex;flex-direction:column}
+#cv{position:relative;flex:1;min-height:0;overflow:hidden}#cv video{width:100%;height:100%;object-fit:contain;display:block}
+#cg{position:absolute;border:3px solid #fff;border-radius:8px;box-shadow:0 0 0 2000px #0009}#cv p{position:absolute;inset:auto 0 0;margin:0;padding:10px 16px;background:#000a;text-align:center;font-weight:600}
+#cb{display:grid;grid-template-columns:1fr 84px 1fr;align-items:center;padding:14px 16px 22px;gap:10px}#cSnap{width:76px;height:76px;border-radius:50%;background:#fff;border:6px solid #000;box-shadow:0 0 0 4px #fff;justify-self:center;padding:0}#cSnap:active{background:var(--hot)}
+#cL,#cR{display:flex;gap:8px;flex-wrap:wrap}#cR{justify-content:flex-end}#cb button:not(#cSnap){background:#ffffff26;padding:8px 12px}#cb #cR #cDone:not(#cSnap){background:var(--hot);color:#22060a}
+#cs{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 0}#cs button{padding:0;background:none;flex:none;position:relative;border-radius:8px;overflow:hidden}#cs img{height:64px;display:block}#cs button::after{content:"×";position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:50%;background:#000c;line-height:20px;font-weight:700}
+</style><dialog id="dCam" aria-label="Camera"><div id="cv"><video id="cVid" muted playsinline autoplay></video><div id="cg" hidden></div><p id="cH" role="status"></p></div><div id="cs" hidden></div>
+<div id="cb"><div id="cL"><button id="cX">Cancel</button><button id="cT" hidden>Light</button></div><button id="cSnap" aria-label="Take photo"></button><div id="cR"><button id="cDone" hidden>Done</button></div></div></dialog>
+<input type="file" id="cNat" accept="image/*" capture="environment" hidden>
+<dialog id="dVo" aria-labelledby="hVo"><h2 id="hVo">Which one do you have?</h2><p class="hint">Tap every season or volume you own. Each one gets its own spot on your shelf.</p>
+<div id="voS"></div><h3>Volumes</h3><div class="p" id="voV"></div><label style="margin-top:14px">Something else<input id="voT" autocomplete="off" placeholder="Complete series, Best of"></label><p class="hint" id="voM" role="status"></p>
+<div class="end"><button data-x class="l">Cancel</button><button id="voW">Whole series</button><button class="go" id="voA">Add</button></div></dialog>
+<dialog id="dBx" aria-labelledby="hBx"><h2 id="hBx">Add to box set</h2><p class="hint">Search for a movie, a series or a director, then tap each movie that comes in this set.</p>
+<label>Search<input id="bxQ" type="search" autocomplete="off" placeholder="Movie, series or director"></label><p class="hint" id="bxM" role="status"></p><div id="bxG" class="pg"></div>
+<details id="bxD"><summary>Paste a list instead</summary><label style="margin-top:8px">One movie per line<textarea id="bxL" rows="6" placeholder="Title (year)"></textarea></label><button id="bxA" style="margin-bottom:12px">Add the list</button></details>
+<div class="end"><button class="go" id="bxX">Done</button></div></dialog>
+<dialog id="dSet" aria-labelledby="hSet"><h2 id="hSet">Settings</h2>
+<h3>Posters and details</h3><p>Paste your free TMDB API key or read access token. It stays on this device only. You can find it on themoviedb.org under Settings, then API.</p>
+<label>TMDB key<input id="kT" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+<h3>Barcode lookup</h3><p>Paste the address of your barcode helper. Without it you can still search and paste lists.</p>
+<label>Helper address<input id="kU" type="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://"></label>
+<label>Disc database key (optional)<input id="kD" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"></label><p class="hint">Faster lookups made for discs, 500 a month free. Get a key at <a href="https://upcmdb.com/signup" target="_blank" rel="noopener">upcmdb.com</a>. Store listings still supply the box art.</p>
+<button class="go wide" id="kS">Save and test</button><p id="kM" role="status"></p>
+<h3>Backup</h3><p>Your collection and cover photos are saved on this device only. Download a backup now and then, and always before you change phones or clear your browser.</p>
+<div class="p"><button id="bkD">Download backup</button><button id="bkR">Restore backup</button><button id="csv">Download CSV</button></div><input type="file" id="bkF" accept=".json,application/json" hidden><p id="bkM" role="status"></p>
+<h3>Credits</h3><p>This product uses the TMDB API but is not endorsed or certified by TMDB. Movie details and posters come from <a href="https://www.themoviedb.org" target="_blank" rel="noopener">The Movie Database</a>. Barcode data and edition pictures come from UPCitemdb and the stores it lists, and from UPCMDB if you add a key.</p>
+<div class="end"><button data-x>Close</button></div></dialog>
+<dialog id="dDet" aria-label="Movie details"><button id="dX" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button><div id="dT"></div><div id="dB"></div></dialog>
+<datalist id="locs"></datalist>
+<div id="toast" role="status" hidden><span></span><button>Undo</button></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const FM=['Blu-ray','4K','DVD','Other'],FC={'4K':'#111114','Blu-ray':'#0b57c4',DVD:'#59606e',Other:'#7a3b1d'};
+const FILT=['All','4K','Blu-ray','DVD','Other','Steelbook','Slipcover','Unwatched','Watched','Lent out'],DIM=['Genre','Director','Actor','Decade','Format','Shelf'];
+const S={q:'',f:'All',sort:'title',look:'covers',n:120,view:'movies',dim:'Genre',by:null,sel:null,hero:null,det:null,tab:'one',rev:null,upc:[],edit:null};
+let db=null,sample=null,dl=null,col=null,ms=[],ready=false,busy=false,tt=0,filling=false,bk='';
+const fmt=f=>FM.includes(f)?f:'Other',yr=y=>{const m=String(y??'').match(/^(18|19|20)\d\d$/);return m?+m[0]:null};
+const mn=v=>{v=Math.round(Number(v));return v>0&&v<1000?v:null};
+const names=v=>(Array.isArray(v)?v:String(v??'').split(',')).filter(x=>typeof x==='string').map(x=>x.trim().slice(0,80)).filter(Boolean).slice(0,8);
+const key=t=>String(t).toLowerCase().replace(/['’]/g,'').replace(/^(the|an?)\s+/,'').replace(/&/g,'and').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+/* same movie under a slightly different title? sequels and different years never match */
+const STOP=new Set(['the','a','an','of','and','in','to','movie','film']),SEQ=/^(\d+|i{2,3}|iv|vi{0,3}|ix|x|part|chapter|volume|vol)$/;
+function close(t,y,m){
+  const a=key(t),b=key(m.title);if(!a||!b)return 0;const gap=y&&m.year?Math.abs(y-m.year):null;if(gap>1)return 0;if(a===b)return 2;
+  const T=k=>{const w=k.split(' ');return[new Set(w.filter(x=>!STOP.has(x)&&!SEQ.test(x))),w.filter(x=>SEQ.test(x)).sort().join()]},[A,na]=T(a),[B,nb]=T(b);if(na!==nb||!A.size||!B.size)return 0;
+  const n=[...A].filter(x=>B.has(x)).length,sm=Math.min(A.size,B.size),dice=2*n/(A.size+B.size);
+  return dice>=(gap===0?.7:.86)||(gap!==null&&n===sm&&(sm>1||gap===0))?dice:0;
+}
+const find=(t,y,f)=>ms.map(m=>[close(t,y,m)+(f&&fmt(m.format)===f?.05:0),m]).filter(x=>x[0]>=.3).sort((a,b)=>b[0]-a[0])[0]?.[1];
+const sk=t=>String(t).replace(/^(the|an?)\s+/i,'');
+const hm=n=>n?(n>=60?Math.floor(n/60)+' h '+(n%60?n%60+' min':''):n+' min').trim():'';
+const store=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch{return null}};
+const say=t=>{$('msg').textContent=t;$('cst').textContent=t};
+const own=()=>ms.filter(m=>!m.wish&&!m.set);
+/* a box set is its own entry (set:true); the movies inside it carry box:<set id> */
+const kids=id=>ms.filter(m=>m.box===id).sort((a,b)=>(a.pos||0)-(b.pos||0)||(a.year||0)-(b.year||0)),dad=m=>m.box?ms.find(x=>x.id===m.box&&x.set):null;
+const family=ids=>[...new Set(ids.flatMap(i=>[i,...kids(i).map(m=>m.id)]))];
+const nm=n=>n+(n===1?' movie':' movies');
+
+/* illustrated covers: original scenes by genre, varied by title */
+const TH=[['Horror',/horror|slasher|monster/i],['Romance',/roman/i],['Sci-fi',/sci|space|fantasy|superhero/i],['Animated',/anim|family|kids/i],['Comedy',/comedy/i],['Crime',/crime|thrill|myster|noir|heist/i],['Action',/action|martial|advent|war|western/i],['Drama',/drama|bio|hist|coming/i]];
+const genres=m=>{const g=TH.filter(t=>t[1].test(m.genre||'')).map(t=>t[0]);return g.length?g:[m.genre?'Other':'No genre yet']};
+const PAL={Horror:[['#4d0713','#e0322b'],['#0d1b22','#3f7f7a'],['#250b33','#a22a6d']],Romance:[['#f0567e','#ffc9a8'],['#7d3f98','#ffa3a5'],['#2d6b8f','#ffc3c9']],'Sci-fi':[['#141046','#4b5de0'],['#04263f','#12a3a8'],['#2b0d4f','#d1479b']],Animated:[['#18a7c9','#b6f0d2'],['#ff7a59','#ffd66b'],['#6a55d9','#ff9ed2']],Comedy:[['#ff9a1f','#ffd94d'],['#ff5b6e','#ffb35c'],['#12a594','#b8ea6a']],Crime:[['#0d2230','#3c7d86'],['#2a1620','#c4513c'],['#1b1e3c','#7f74b8']],Action:[['#8f1414','#ff8a2b'],['#0f3b4d','#f07b34'],['#3a1a12','#e8b04a']],Drama:[['#3b2a63','#f2997a'],['#1e4a5c','#f3c98b'],['#5b2742','#e9a0a0']],x:[['#5c0f22','#c4283f'],['#123a4a','#2f8d95'],['#3d2350','#9a4f9e']]};
+const hash=t=>{let h=2166136261;for(const c of String(t))h=Math.imul(h^c.codePointAt(0),16777619);return h>>>0};
+const pc=new Map();let WF=122;
+document.fonts?.load('900 20px "Big Shoulders Display"').then(l=>{if(l.length){WF=172;pc.clear();bk='';draw()}}).catch(()=>{});
+function theme(m){const g=TH.find(t=>t[1].test(m.genre||''))?.[0]||'x',h=hash(m.title),p=PAL[g];return{g,h,c:p[h%p.length]}}
+const sky=m=>{const[a,b]=theme(m).c;return`linear-gradient(${a},${b})`};
+function scene(m){
+  const k=m.title+'|'+m.genre;if(pc.has(k))return pc.get(k);
+  const{g,h,c:[a,b]}=theme(m);let s=h;const R=(lo,hi)=>{s=Math.imul(s^s>>>15,2246822519)+0x9e3779b9>>>0;return lo+(s>>>8)%1000/1000*(hi-lo)},N=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),C=(x,y,r,f,o=1)=>`<circle cx="${x|0}" cy="${y|0}" r="${r|0}" fill="${f}" opacity="${o}"/>`,P=(d,f,o=1)=>`<path d="${d}" fill="${f}" opacity="${o}"/>`;
+  const hill=(y,f,o=1,v=30)=>P(`M0 ${y+R(-v,v)|0}Q${R(50,110)|0} ${y-v-R(0,30)|0} 160 ${y+R(-10,10)|0}T300 ${y+R(-v,v)|0}V400H0z`,f,o);
+  let o='',low=false;
+  if(g==='Horror'){const x=R(95,205),d='#0b0508';o=C(x,205,92,'#ffe9d2',.16)+C(x,205,74,'#ffe9d2')+C(x-24,188,14,'#0001')+C(x+22,226,20,'#0001')+hill(330,d,.55)+P(`M${x-46} 350V262l24-26 12 13v-34l16-22 16 22v30l22 20v85z`,d)+`<rect x="${x-26|0}" y="276" width="10" height="15" fill="${b}"/><rect x="${x+6|0}" y="232" width="8" height="13" fill="${b}"/>`+hill(352,d)+`<path d="M${x>150?34:266} 372V262m0 40l-26-30m26 14l24-34m-24 6l-14-28" stroke="${d}" stroke-width="6" fill="none" stroke-linecap="round"/>`}
+  else if(g==='Romance'){const y=R(200,225);o=C(118,y,66,'#fff',.55)+C(182,y,66,a,.6)+P(`M0 ${y+50}H300V400H0z`,a,.55)+N(7,i=>`<rect x="${150-R(24,96)|0}" y="${y+64+i*17|0}" width="${R(60,150)|0}" height="5" rx="2.5" fill="#fff" opacity="${.65-i*.07}"/>`)+N(3,()=>{const x=R(30,250),q=R(150,185);return`<path d="M${x|0} ${q|0}q7-8 12 0q5-8 12 0" stroke="#fff" stroke-width="3" fill="none"/>`})}
+  else if(g==='Sci-fi'){const x=R(110,190),y=R(205,235),r=R(56,74);o=N(34,()=>C(R(0,300),R(30,330),R(1,3.4),'#fff',.8))+C(x,y,r,b)+P(`M${x-r} ${y}a${r} ${r} 0 0 0 ${2*r} 0q${-r} ${r*.7} ${-2*r} 0z`,a,.6)+`<ellipse cx="${x}" cy="${y}" rx="${r*1.7}" ry="${r*.38}" fill="none" stroke="#ffe3c2" stroke-width="7" transform="rotate(-18 ${x} ${y})" stroke-dasharray="${r*3.5} ${r*2.1} 999"/>`+C(x>150?48:252,150,15,'#ffe3c2')+P('M-20 400Q150 300 320 400z','#080618')+P('M128 372l22-60 22 60z','#080618')+C(150,340,5,b)}
+  else if(g==='Animated'){o=C(R(210,250),180,34,'#fff',.85)+N(3,i=>{const x=R(10,230),y=165+i*32;return C(x,y,15,'#fff',.7)+C(x+20,y-7,20,'#fff',.7)+C(x+42,y,15,'#fff',.7)})+hill(280,a,.55,24)+hill(318,'#fff',.35,20)+hill(345,a,1,16)+N(5,i=>{const x=28+i*61+R(-9,9),y=R(332,352);return`<rect x="${x-3|0}" y="${y|0}" width="6" height="40" fill="#0005"/>`+C(x,y-8,R(15,23),i%2?b:'#fff')})}
+  else if(g==='Comedy'){const y=R(235,260);o=N(12,i=>{const t=i*Math.PI/6,q=t+.26;return P(`M150 ${y|0}L${150+Math.cos(t)*420|0} ${y+Math.sin(t)*420|0}L${150+Math.cos(q)*420|0} ${y+Math.sin(q)*420|0}z`,'#fff',.22)})+C(150,y,72,'#fff')+C(150,y,60,a)+`<path d="M${116} ${y+8|0}q34 44 68 0" stroke="#fff" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M108 ${y-20|0}h36v8q-4 20-18 20t-18-20zM156 ${y-20|0}h36v8q-4 20-18 20t-18-20zM140 ${y-18|0}h20v7h-20z" fill="#2a1020"/>`+N(14,()=>`<rect x="${R(8,285)|0}" y="${R(150,385)|0}" width="10" height="5" fill="${R(0,1)>.5?'#2a1020':'#fff'}" transform="rotate(${R(0,180)|0} 150 260)" opacity=".8"/>`)}
+  else if(g==='Crime'){o=C(R(60,240),190,40,'#ffeccb',.9)+N(9,i=>{const w=36,H=R(80,170);return P(`M${i*34-4} ${400-H-60|0}h${w}V400h-${w}z`,a,.65)})+N(7,i=>{const H=R(60,165),x=i*46-8;return P(`M${x} ${400-H|0}h42V400h-42z`,'#080a12')+N(Math.floor(H/22),j=>R(0,1)>.45?`<rect x="${x+(R(0,1)>.5?8:25)}" y="${412-H+j*20|0}" width="8" height="9" fill="#ffd9a0"/>`:'')})+N(16,()=>{const x=R(0,320),y=R(120,360);return`<path d="M${x|0} ${y|0}l-9 34" stroke="#fff" opacity=".28" stroke-width="2"/>`})}
+  else if(g==='Action'){const y=R(225,250),pt=(n,r1,r2)=>'M'+Array.from({length:n*2},(_,i)=>{const t=i*Math.PI/n,r=(i%2?r2:r1)*R(.82,1.12);return`${150+Math.cos(t)*r|0} ${y+Math.sin(t)*r|0}`}).join('L')+'z';o=N(6,i=>P(`M-20 ${160+i*46}L320 ${70+i*46}v12L-20 ${182+i*46}z`,'#fff',.1))+P(pt(13,150,74),a,.75)+P(pt(12,108,56),'#ffd35c')+P(pt(10,64,34),'#fff6df')+P(`M0 400V350l40-14 26 12 34-30 22 24 44-10 28 16 36-26 30 22 40-10V400z`,'#170a0a')}
+  else if(g==='Drama'){const x=R(80,220);o=C(x,235,52,'#fff1d6')+hill(270,a,.35,26)+hill(305,a,.6,22)+hill(345,'#1c1020',.9,14)+P(`M${x-34} 400Q${x+4} 372 ${x-5} 340h7Q${x+22} 372 ${x+22} 400z`,'#fff1d6',.5)+`<path d="M${x+38|0} 352v-22" stroke="#1c1020" stroke-width="7" stroke-linecap="round"/>`+C(x+38,322,6,'#1c1020')}
+  else o=N(11,i=>P(`M${i*28-4} 0h15q-7 200 3 400h-22z`,'#000',.2))+P('M150 60L40 400h220z','#fff',.16)+`<ellipse cx="150" cy="352" rx="96" ry="20" fill="#fff" opacity=".4"/>`+C(150,262,48,'#fff1d6')+C(150,262,11,a)+N(5,i=>C(150+Math.cos(i*1.257)*28,262+Math.sin(i*1.257)*28,9,a));
+  const w=Math.max(...m.title.split(/[\s-]+/).map(x=>x.length)),n=m.title.length,z=Math.min(n<9?30:n<16?22:n<28?17:n<42?13.5:11,WF/w).toFixed(1);
+  const r={o:`<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${o}</svg>`,z};
+  if(pc.size>900)pc.clear();pc.set(k,r);return r;
+}
+/* your own cover photos live in this browser's database, not in the main list */
+const PH=new Map(),IDB=new Promise((ok,no)=>{try{const q=indexedDB.open('my-movies',1);q.onupgradeneeded=()=>q.result.createObjectStore('covers');q.onsuccess=()=>ok(q.result);q.onerror=no}catch(e){no(e)}});IDB.catch(()=>{});
+const idb=(mode,f)=>IDB.then(d=>new Promise((ok,no)=>{const t=d.transaction('covers',mode),q=f(t.objectStore('covers'));t.oncomplete=()=>ok(q?.result);t.onerror=t.onabort=()=>no({code:'quota_exceeded'})}));
+async function keepPhoto(b,id='p'+nid()){await idb('readwrite',o=>o.put(b,id));if(PH.has(id))URL.revokeObjectURL(PH.get(id));PH.set(id,URL.createObjectURL(b));return id}
+async function loadPhotos(){try{const ks=await idb('readonly',o=>o.getAllKeys()),vs=await idb('readonly',o=>o.getAll()),use=new Set(ms.map(m=>m.photo));ks.forEach((k,i)=>{if(use.has(k))PH.set(k,URL.createObjectURL(vs[i]));else if(!bad&&ms.length)idb('readwrite',o=>o.delete(k)).catch(()=>{})});if(PH.size){bk='';dk='';draw()}}catch{}}
+const IMG='https://image.tmdb.org/t/p/',okP=p=>/^\/[\w.-]+\.(jpg|png|webp)$/i.test(p||'');
+const art=(m,big)=>{const q=scene(m),f=fmt(m.format),kp=m.set&&!okP(m.poster)?kids(m.id).map(x=>x.poster).filter(okP).slice(0,4):[];return`<span class="art${m.set?' bx':''}${m.steel?' sb':''}${m.slip?' sl':''}" role="img" aria-label="${E(m.title)}" style="--s:${sky(m)};--f:${FC[f]}">${q.o}<b style="font-size:${q.z}cqw">${E(m.title)}</b>${PH.has(m.photo)?`<span class="ph"><img class="bl" src="${PH.get(m.photo)}" alt=""><img src="${PH.get(m.photo)}" alt=""></span>`:okP(m.poster)?`<img src="${IMG}${big===true?'w500':'w342'}${m.poster}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:kp.length>1?`<span class="qd">${kp.map(p=>`<img src="${IMG}w185${p}" alt="" loading="lazy">`).join('')}</span>`:''}${!PH.has(m.photo)&&okS(m.shop)?`<span class="ph"><img class="bl" src="${E(m.shop)}" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.closest('.ph')?.remove()"><img src="${E(m.shop)}" alt="" onload="if(this.naturalWidth>this.naturalHeight*.9)this.style.objectFit='cover'" referrerpolicy="no-referrer" loading="lazy" onerror="this.closest('.ph')?.remove()"></span>`:''}${m.part?`<s class="pt">${E(m.part.replace(/^Volume /,'Vol '))}</s>`:''}<i>${m.steel?'STEELBOOK '+(f==='Other'?'':f==='4K'?'4K':f.toUpperCase()):f==='Other'?'DISC':f==='4K'?m.slip?'4K':'4K ULTRA HD':f.toUpperCase()}${m.slip?' + SLIP':''}</i></span>`};
+const TICK='<u><svg viewBox="0 0 24 24" aria-label="Watched"><path d="M4 13l5 5L20 6"/></svg></u>',STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7 7 .6-5.400 4.700 1.700 7.200L12 17.600 5.700 21.500l1.700-7.200L2 9.600 9 9z"/></svg>';
+
+const dec=m=>m.year?Math.floor(m.year/10)*10+'s':'No year yet';
+const vals=(m,d)=>d==='Genre'?genres(m):d==='Director'?names(m.dir):d==='Actor'?names(m.cast):d==='Decade'?[dec(m)]:d==='Format'?[fmt(m.format)]:[m.loc||'No shelf set'];
+function view(){
+  const w=key('x '+S.q).split(' ').slice(1).filter(Boolean),wl=S.view==='wish';
+  const flat=!!w.length||(!wl&&(!!S.by||S.f==='Unwatched'||S.f==='Watched'));
+  const l=ms.filter(m=>!!m.wish===wl&&(m.set?!flat||!!w.length:flat||!dad(m)||(S.f==='Lent out'&&m.lent))&&(wl||S.f==='All'||(S.f==='Lent out'?m.lent:S.f==='Unwatched'?!m.seen:S.f==='Watched'?m.seen:S.f==='Steelbook'?m.steel:S.f==='Slipcover'?m.slip:fmt(m.format)===S.f))&&(wl||!S.by||vals(m,S.by.d).includes(S.by.v))&&(!w.length||(t=>w.every(x=>t.includes(x)))(key('x '+[m.title,m.year,m.genre,m.loc,m.lent,m.notes,m.set?'box set':'',m.steel?'steelbook':'',m.slip?'slipcover':'',m.ed,names(m.dir),names(m.cast)].join(' ')))));
+  const az=(a,b)=>sk(a.title).localeCompare(sk(b.title),undefined,{numeric:true}),by={title:az,new:(a,b)=>(b.added||0)-(a.added||0)||az(a,b),year:(a,b)=>(b.year||0)-(a.year||0)||az(a,b),old:(a,b)=>(a.year||9999)-(b.year||9999)||az(a,b),stars:(a,b)=>(b.stars||0)-(a.stars||0)||az(a,b),mins:(a,b)=>(a.mins||9999)-(b.mins||9999)||az(a,b)};
+  return l.sort(by[S.sort]||az);
+}
+function hero(){
+  const all=own(),show=S.view==='movies'&&!S.q&&!S.by&&!S.sel&&S.f==='All'&&all.length>1;$('hero').hidden=!show;if(!show)return;
+  let m=all.find(x=>x.id===S.hero);if(!m){shuffle(false);m=all.find(x=>x.id===S.hero)}if(!m)return $('hero').hidden=true;
+  const k=JSON.stringify([m.id,m.title,m.plot,m.poster,m.photo,m.part,m.steel,m.slip,m.shop,m.ed,m.year,m.mins,m.genre,m.format]);if(k===bk)return;bk=k;
+  $('hero').style.setProperty('--s',sky(m));
+  $('hero').innerHTML=`<div data-o>${art(m)}</div><div><small>Tonight, how about</small><h2>${E(m.title)}</h2><p>${E(m.plot||[m.year,m.genre].filter(Boolean).join(' · '))}</p><button class="go" data-o>Details</button><button data-s>Shuffle</button></div>`;
+}
+function shuffle(d=true){let l=own().filter(m=>!m.lent);const u=l.filter(m=>!m.seen);if(u.length)l=u;if(l.length>1)l=l.filter(m=>m.id!==S.hero);S.hero=l[Math.floor(Math.random()*l.length)]?.id||null;if(d)hero()}
+$('hero').onclick=e=>{if(e.target.closest('[data-s]'))shuffle();else if(e.target.closest('[data-o]'))openDet(S.hero)};
+const fresh=()=>{const t=+store('bk')||0;return ms.filter(m=>!m.set&&(m.added||0)>t).length};
+function nag(){const n=fresh();$('bkB').hidden=!(S.view==='movies'&&!S.sel&&n>=Math.max(25,+store('bkZ')||0));$('bkT').textContent=`You've added ${n} movies since your last backup.`}
+function draw(){
+  if(ready)keepScan();
+  nag();
+  const v=S.view,g=v==='movies'||v==='wish',l=g?view():[],tot=own().length;
+  $('ttl').textContent={movies:'My movies',browse:'Browse',wish:'Wish list',stats:'Stats'}[v];
+  document.querySelectorAll('[data-tab]').forEach(b=>b.dataset.tab===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  $('count').textContent=!ready?'':v==='movies'&&(S.q||S.by||S.f!=='All')?l.reduce((n,m)=>n+(m.set?0:1),0)+' of '+tot:v==='wish'?ms.filter(m=>m.wish&&!m.set).length+' wanted':tot+(tot===1?' movie':' movies');
+  $('q').hidden=!g;$('tool').hidden=!g||!ms.length;$('bar').hidden=!(v==='movies'||v==='browse')||!tot;
+  $('bar').innerHTML=(v==='browse'?DIM:FILT.filter(f=>f===S.f||(f==='Steelbook'?ms.some(m=>!m.wish&&m.steel):f==='Slipcover'?ms.some(m=>!m.wish&&m.slip):!FM.includes(f))||ms.some(m=>!m.wish&&fmt(m.format)===f))).map(f=>`<button data-c="${f}" aria-pressed="${f===(v==='browse'?S.dim:S.f)}">${f}</button>`).join('');
+  $('by').hidden=!(v==='movies'&&S.by);if(S.by)$('by').textContent=`${S.by.d}: ${S.by.v}  ×`;
+  hero();
+  $('look').textContent=S.look==='list'?'Covers':'List';$('selB').hidden=!l.length||!!S.sel;
+  $('wall').hidden=!g||!l.length;$('wall').className=(S.look==='list'?'list ':'')+(S.sel?'sel':'');
+  $('wall').innerHTML=l.slice(0,S.n).map(m=>`<button class="c${S.sel?.has(m.id)?' x':''}" data-id="${E(m.id)}">${(m.set?kids(m.id).length&&kids(m.id).every(x=>x.seen):m.seen)?art(m).replace(/<\/span>$/,TICK+'</span>'):art(m)}<span><strong>${E(m.part&&m.title.endsWith(': '+m.part)?m.title.slice(0,-m.part.length-2):m.title)}</strong><small>${m.ed?`<span class="edl">${E(m.ed)}</span>`:''}${m.part?E(m.part)+' · ':''}${m.lent?`<em>Lent to ${E(m.lent)}</em>`:m.set?'Box set · '+nm(kids(m.id).length):E([m.year,S.look==='list'?fmt(m.format):'',S.look==='list'?names(m.dir)[0]:'',m.stars?m.stars+'/5':'',dad(m)?'in '+dad(m).title:''].filter(Boolean).join(' · '))}</small></span></button>`).join('');
+  $('more').hidden=l.length<=S.n;
+  $('fold').hidden=v!=='browse'||!tot;if(v==='browse')folders();
+  $('stat').hidden=v!=='stats'||!tot;if(v==='stats')stats();
+  $('selP').hidden=!S.sel;if(S.sel)$('selN').textContent=S.sel.size?S.sel.size+' selected':'Tap the movies you want to change';
+  const miss=ms.filter(m=>!m.det).length;
+  $('fill').hidden=!miss||!sample||v==='stats';$('fill').disabled=filling;$('fill').textContent=filling?'Filling in details':`Fill in details for ${miss} movie${miss===1?'':'s'}`;
+  $('empty').hidden=ready&&(g?!!l.length:!!tot);
+  if(ready&&!$('empty').hidden){
+    const q=S.q.trim();
+    $('empty').innerHTML=v==='wish'&&!q?'<h2>Nothing on your list</h2><p>Add movies you want to track down, then scan in the store to see what you already own.</p><button class="go" data-go="one">Add one</button>':!tot?'<h2>Start with one shelf</h2><p>Search for a movie, scan its barcode or paste a list. Posters and details fill in by themselves. Have a backup? Restore it from Settings.</p><button class="go" data-go="one">Search for a movie</button> <button data-go="upc">Scan barcodes</button>':q?`<h2>${v==='wish'?'Not on your wish list':'Not on your shelf'}</h2><p>Nothing matches “${E(q)}”.</p><button class="go" data-go="one">Add it</button>`:'<h2>Nothing here</h2><p>No movies match this filter.</p>';
+  }
+  $('locs').innerHTML=[...new Set(ms.map(m=>m.loc).filter(Boolean))].map(x=>`<option value="${E(x)}">`).join('');
+  if(S.det)detail();
+}
+let fl=[];
+function group(d){const g=new Map();for(const m of own())for(const v of vals(m,d))g.has(v)?g.get(v).push(m):g.set(v,[m]);return[...g].sort((a,b)=>d==='Decade'?String(b[0]).localeCompare(a[0]):b[1].length-a[1].length||String(a[0]).localeCompare(b[0]))}
+function folders(){fl=group(S.dim).slice(0,80);$('fold').innerHTML=fl.length?fl.map(([n,l],i)=>`<button class="f" data-i="${i}"><span class="fan">${l.slice(0,3).map(x=>art(x)).join('')}</span><span><b class="n">${E(n)}</b><small>${l.length} movie${l.length===1?'':'s'}</small></span></button>`).join(''):`<p class="hint">No ${S.dim.toLowerCase()}s yet. Go to Movies and tap Fill in details at the bottom.</p>`}
+function stats(){
+  const o=own(),mins=o.reduce((a,m)=>a+(m.mins||0),0),bars=(t,d,n)=>{const g=group(d).slice(0,n),mx=Math.max(1,...g.map(x=>x[1].length));return g.length?`<div class="card"><h3>${t}</h3>${g.map(([k,l])=>`<div class="b"><span>${E(k)}</span><i style="width:${l.length/mx*100}%"></i><span>${l.length}</span></div>`).join('')}</div>`:''};
+  $('stat').innerHTML=`<div class="big"><div><b>${o.length}</b>on the shelf</div><div><b>${o.length?Math.round(o.filter(m=>m.seen).length/o.length*100):0}%</b>watched</div><div><b>${Math.round(mins/60)}</b>hours of film</div></div><div class="cards">${bars('By genre','Genre',9)}${bars('By decade','Decade',12)}${bars('By format','Format',4)}${bars('Most of one director','Director',6)}${bars('Most of one actor','Actor',6)}</div>`;
+}
+const go=v=>{S.view=v;S.sel=null;S.n=120;if(v!=='movies')S.by=null;draw();scrollTo(0,0)};
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{if(b.dataset.tab==='movies'&&S.view==='movies'){S.by=null;S.f='All'}go(b.dataset.tab)});
+$('bar').onclick=e=>{const c=e.target.dataset.c;if(!c)return;if(S.view==='browse')S.dim=c;else S.f=c;S.n=120;const x=$('bar').scrollLeft;draw();$('bar').scrollLeft=x};
+$('fold').onclick=e=>{const b=e.target.closest('.f');if(b){S.by={d:S.dim,v:fl[b.dataset.i][0]};S.f='All';S.q=$('q').value='';go('movies')}};
+$('by').onclick=()=>{S.by=null;draw()};
+$('q').oninput=e=>{S.q=e.target.value;S.n=120;draw();snap()};
+$('sort').onchange=e=>{S.sort=e.target.value;store('sort',S.sort);draw()};
+S.sort=[...$('sort').options].some(o=>o.value===store('sort'))?store('sort'):'title';$('sort').value=S.sort;
+S.look=store('look')==='list'?'list':'covers';$('look').onclick=()=>{S.look=S.look==='list'?'covers':'list';store('look',S.look);draw()};
+$('more').onclick=()=>{S.n+=120;draw()};
+document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+
+/* change several */
+$('selB').onclick=()=>{S.sel=new Set();$('selF').hidden=true;draw()};
+let act='';
+$('selP').onclick=async e=>{const b=e.target.dataset.b;if(!b||busy)return;if(b==='done'){S.sel=null;return draw()}
+  if(!S.sel.size)return toast('Pick some movies first');
+  if(b==='loc'||b==='format'){act=b;$('selF').hidden=false;$('selL').hidden=b!=='loc';$('selK').hidden=b==='loc';return}
+  if(b==='seen')return many(m=>({...m,seen:true}));if(b==='steel'||b==='slip'){const on=![...S.sel].every(i=>ms.find(m=>m.id===i)?.[b]);return many(m=>({...m,[b]:on}))}
+  const old=family([...S.sel]).map(i=>ms.find(m=>m.id===i)).filter(Boolean);busy=true;let n=0;try{for(const m of old){await col.doc(m.id).delete();n++}}catch(x){toast(why(x))}busy=false;S.sel=null;draw();if(n)toast(`Deleted ${n}`,async()=>{try{for(const m of old.slice(0,n))await put(m.id,body(m))}catch(x){toast(why(x))}})};
+$('selGo').onclick=()=>{const v=act==='loc'?$('selL').value.trim():$('selK').value;$('selF').hidden=true;many(m=>({...m,[act]:v}))};
+async function many(f){if(busy)return;busy=true;const ids=family([...S.sel]);let n=0;try{for(const i of ids){const m=ms.find(x=>x.id===i);if(m){await put(i,f(body(m)));n++}}S.sel=null;toast(`Updated ${n}`)}catch(e){toast(why(e))}busy=false;draw()}
+
+function toast(t,undo){clearTimeout(tt);$('toast').hidden=false;$('toast').firstChild.textContent=t;const b=$('toast').lastChild;b.hidden=!undo;b.onclick=()=>{$('toast').hidden=true;undo()};tt=setTimeout(()=>$('toast').hidden=true,undo?8000:4000)}
+const why=e=>e?.code==='quota_exceeded'?'The catalog is full.':e?.code==='invalid_argument'?"You don't have permission to change this catalog.":"That didn't save. Check your connection and try again.";
+async function put(id,d){try{await col.doc(id).set(d)}catch(e){if(!['unavailable','resource_exhausted'].includes(e?.code))throw e;await new Promise(r=>setTimeout(r,1500+Math.random()*1500));await col.doc(id).set(d)}}
+const body=({id,...d})=>d;
+
+/* barcodes */
+let zx=null,seenAt={},ot=0;
+const lookTxt=()=>{const n=S.upc.length-left().length;return n?`Check and add ${n} disc${n>1?'s':''}`:S.upc.length?'Looking up':'Check and add'};
+const lib=()=>zx??=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';s.onload=()=>ok(window.ZXing);s.onerror=()=>{zx=null;no({code:'lib'})};document.head.append(s)});
+const hints=Z=>new Map([[Z.DecodeHintType.POSSIBLE_FORMATS,[Z.BarcodeFormat.UPC_A,Z.BarcodeFormat.EAN_13]],[Z.DecodeHintType.TRY_HARDER,true]]);
+const good=c=>/^\d{12,13}$/.test(c)&&[...c.padStart(13,'0')].reduce((a,d,i)=>a+d*(i%2?3:1),0)%10===0;
+function code(c){
+  c=String(c);if(c.length===13&&c[0]==='0')c=c.slice(1);
+  if(!good(c)){say("That number doesn't check out. Try it again.");return false}
+  const m=ms.find(x=>x.upc===c);
+  if(m){say(m.wish?`${m.title} is on your wish list.`:`You already own ${m.title} on ${fmt(m.format)}${m.steel?' steelbook':''}.`);if(!m.wish){$('cam').classList.add('own2');clearTimeout(ot);ot=setTimeout(()=>$('cam').classList.remove('own2'),2600);navigator.vibrate?.([120,80,120])}}else if(S.upc.includes(c))say('Already scanned that one.');
+  else{S.upc.push(c);say(`Got ${c}. Scan the next one.`);navigator.vibrate?.(60);codes();snap();if(!GOT.has(c))kick()}
+  return true;
+}
+const keepScan=()=>store('scan',JSON.stringify(S.upc));
+function codes(){keepScan();$('codes').innerHTML=S.upc.map(c=>`<button data-c="${E(c)}" class="${GOT.has(c)?GOT.get(c).length?'fd':'nf':''}" aria-label="Remove ${E(c)}">${E(GOT.get(c)?.length?product(GOT.get(c)[0]).title||c:c)} ×</button>`).join('');if(S.tab==='upc'){$('next').textContent=lookTxt();const w=left().length,n=S.upc.length-w;$('next').disabled=busy||!n;$('upStop').hidden=!w||busy;$('upStop').textContent=w===1?'Type 1 myself':`Type ${w} myself`;$('upS').textContent=w?(n?`${n} ready, ${w} still looking. `:`${w} still looking. `)+(upErr?upErr.code==='upcrate'?'The free database is busy, so it will keep trying while the app is open.':FAIL[upErr.code]||'':'Keep scanning or close this. They fill in by themselves.'):''}else $('upStop').hidden=true}
+$('codes').onclick=e=>{const c=e.target.dataset.c;if(c&&!busy){S.upc=S.upc.filter(x=>x!==c);codes();snap()}};
+$('upStop').onclick=()=>{typeAll=true;$('next').onclick()};
+$('uAdd').onclick=()=>{if(code($('uNum').value.replace(/\D/g,'')))$('uNum').value=''};
+let cam=null;
+function stopCam(){cam?.stream?.getTracks().forEach(t=>t.stop());cam=null;$('vid').srcObject=null;$('cam').hidden=$('torch').hidden=true;$('live').textContent='Start live scanner'}
+async function native(){try{if(!('BarcodeDetector'in window))return null;const f=(await BarcodeDetector.getSupportedFormats()).filter(x=>x==='upc_a'||x==='ean_13');return f.length?new BarcodeDetector({formats:f}):null}catch{return null}}
+/* fixed centre crops, so the decoder sees the boxed area and not the whole room */
+const CROPS=[[.95,.5,1100],[.65,.35,900],[1,1,1280],[.45,.3,700]];
+function frame(Z,rd,v,n){
+  const[a,b,w]=CROPS[n%CROPS.length],W=v.videoWidth,H=v.videoHeight,sw=W*a,sh=H*b,k=Math.min(1.5,w/sw),c=cam.canvas;
+  c.width=sw*k;c.height=sh*k;c.getContext('2d',{willReadFrequently:true}).drawImage(v,(W-sw)/2,(H-sh)/2,sw,sh,0,0,c.width,c.height);
+  try{return rd.decode(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(c)))).getText()}catch{return null}
+}
+$('live').onclick=async()=>{
+  if(cam)return stopCam();
+  const me=cam={canvas:document.createElement('canvas')},v=$('vid');$('live').textContent='Stop scanner';
+  try{
+    if(!navigator.mediaDevices?.getUserMedia)throw{name:'NotAllowedError'};
+    const st=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'environment',width:{ideal:1920},height:{ideal:1080}}});
+    if(cam!==me)return st.getTracks().forEach(t=>t.stop());
+    me.stream=st;v.srcObject=st;$('cam').hidden=false;say('Fill the yellow box with the barcode.');await v.play().catch(()=>{});
+    const tr=st.getVideoTracks()[0],cp=tr.getCapabilities?.()||{},set=o=>tr.applyConstraints({advanced:[o]}).catch(()=>{});
+    if(cp.focusMode?.includes?.('continuous'))await set({focusMode:'continuous'});
+    if(cp.zoom?.max>=1.5)await set({zoom:Math.min(2,cp.zoom.max)});
+    if(cp.torch){let on=false;$('torch').hidden=false;$('torch').onclick=()=>set({torch:on=!on})}
+    let det=await native(),Z=null,rd=null,n=0,last='',lastT=0,t0=Date.now(),told=false;
+    lib().then(z=>{Z=z;rd=new z.MultiFormatReader();rd.setHints(hints(z))}).catch(()=>{if(!det&&cam===me){stopCam();say("The scanner couldn't load. Check your connection.")}});
+    while(cam===me){
+      let got=null;
+      if(v.readyState>=2&&v.videoWidth){
+        if(det)try{got=(await det.detect(v))[0]?.rawValue||null}catch{det=null}
+        if(!got&&rd&&cam===me)got=frame(Z,rd,v,n++);
+      }
+      const now=Date.now();
+      if(got&&cam===me){
+        if(got===last&&now-lastT<2500){if(now-(seenAt[got]||0)>3000){code(got);if(!$('cam').classList.contains('own2'))$('cam').classList.add('hit');setTimeout(()=>$('cam').classList.remove('hit'),700)}seenAt[got]=now;t0=now;told=false}
+        last=got;lastT=now;
+      }else if(!told&&now-t0>8000){told=true;say('Nothing yet. Hold it 6 to 10 inches away, let it focus, or type the number below.')}
+      await new Promise(r=>setTimeout(r,60));
+    }
+  }catch(e){if(cam!==me)return;stopCam();say(e?.name==='NotFoundError'?'No camera found on this device.':"The camera is blocked. Allow it for this site in your browser settings, or take a photo of the barcode below.")}
+};
+async function still(f){
+  const Z=await lib(),b=await createImageBitmap(f),rd=new Z.MultiFormatReader();rd.setHints(hints(Z));
+  for(const[z,w]of[[1,1200],[1,2000],[.6,1200],[1,700],[.35,1000]]){
+    const c=document.createElement('canvas'),sw=b.width*z,sh=b.height*z,k=Math.min(1,w/Math.max(sw,sh));c.width=sw*k;c.height=sh*k;
+    c.getContext('2d').drawImage(b,(b.width-sw)/2,(b.height-sh)/2,sw,sh,0,0,c.width,c.height);
+    try{return rd.decode(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(c)))).getText()}catch{}
+  }
+  return null;
+}
+$('shot').onchange=async()=>{const fs=[...$('shot').files];if(!fs.length||busy)return;say('Reading barcodes.');let bad=0;
+  for(const f of fs){try{const c=await still(f);if(!c||!code(c))bad++}catch(e){bad++}}
+  if(bad)say(`${bad} photo${bad>1?'s':''} had no readable barcode. Get closer, hold flat and avoid glare, or type the number.`);$('shot').value=''};
+/* "Aliens: Ultimate Collector's Edition (4K Ultra HD)" -> "Ultimate Collector's Edition" */
+const okS=u=>typeof u==='string'&&u.length<700&&/^https:\/\/[^\s"'<>\\]+$/.test(u);
+function edition(l){let best='';for(const t of l){for(const m of String(t).replace(/[’`]/g,"'").matchAll(/\b((?:(?:the|\d{1,3}(?:st|nd|rd|th)|ultimate|special|limited|collectors?'?s?|deluxe|definitive|extended|unrated|uncut|remastered|restored|director'?s|theatrical|final|premium|gift|signature|diamond|platinum|gold|anniversary|criterion|steelbook|ultimate|mondo|two|three|2|3|4|disc)[\s-]+)*(?:edition|cut|anniversary|criterion collection))\b/gi)){
+  let e=m[1].replace(/\bsteelbook\b/ig,'').replace(/^(the|disc|\d|two|three)[\s-]+/i,'').replace(/^disc[\s-]+/i,'').replace(/\s+/g,' ').trim().toLowerCase().replace(/(^|[\s-])([a-z])/g,(_,a,b)=>a+b.toUpperCase()).replace(/\bCollectors?'?s? /g,"Collector's ").replace(/\bDirectors?'?s? /g,"Director's ");
+  if(/^(Edition|Cut|Anniversary|Disc Edition)$/.test(e))continue;if(e.length>best.length)best=e}}return best.slice(0,60)}
+/* the edition's own picture leads for special copies; ordinary discs keep the clean poster */
+const shopOf=(imgs,ed,steel)=>({shops:imgs.slice(0,6),...(imgs.length&&(ed||steel)?{shop:imgs[0]}:{})});
+/* product names look like "Weapons (4K Ultra HD + Blu-ray + Digital) [2025]" */
+function product(t){
+  t=String(t||'').replace(/[’`]/g,"'");const f=/4k|uhd|ultra\s?hd/i.test(t)?'4K':/blu.?ray/i.test(t)?'Blu-ray':/\bdvd\b/i.test(t)?'DVD':null,y=t.match(/[\[(]\s*((?:19|20)\d\d)\s*[\])]/)||t.match(/[\[(][^\])]*?\b((?:19|20)\d\d)\b[^\])]*[\])]/);
+  let c=t.replace(/[\[(][^\])]*[\])]/g,' ').replace(/[\s,;-]+(starring|directed by)\s.*$/i,' ').replace(/\b(4k|uhd|ultra\s?hd|blu.?ray|dvd|digital(\s?(copy|hd|code))?|combo\s?pack|steelbook|(with\s|w\/\s?)?slip\s?(cover|case)|widescreen|full\s?screen|((special|limited|collectors?'?s?|anniversary|ultimate|unrated|extended|bilingual|deluxe|definitive|remastered|director'?s|theatrical|final|criterion)\s+)+(edition|cut|collection)|bilingual|unrated|\d+(st|nd|rd|th)\s+anniversary(\s+(edition|collection))?|\d[\s-]?discs?|region\s?\w|(20th|twentieth)\s+century\s+(fox|studios)|walt disney\s+(studios|pictures)|walt disney|disney|mgm|columbia|criterion( collection)?|shout!? factory|a24|focus features|dreamworks|touchstone|miramax|elevation|mongrel media|alliance(\s+films)?|entertainment one|warner\s+(bros?|brothers|home\s+(video|entertainment))|universal\s+(pictures|home\s+(video|entertainment))|fox br\d+|universal studios|sony pictures|paramount|lionsgate|brand new|factory sealed)\b/gi,' ').replace(/\s[-–|:+/,&]+(?=\s|$)/g,' ').replace(/\s+/g,' ').replace(/^[\s\-–:,.+/&]+|[\s\-–:,+/&]+$/g,'');
+  c=c.replace(/[\s:,\-–]+(the|a|with)$/i,'');return{title:c.slice(0,120),format:f,year:y?+y[1]:null};
+}
+/* Codes fill in quietly in the background. The disc database (own key) answers first; the free store database is slower and shared, so refusals are retried later. */
+const WINDOW=61e3,WAITS=[12e3,25e3,45e3,61e3,61e3],DISC='https://us-central1-upcmdb-cbae5.cloudfunctions.net/api/v1/lookup/',GOT=new Map((()=>{try{return Object.entries(JSON.parse(store('upcs')||'{}'))}catch{return[]}})());
+let sent=[],pumping=null,upErr=null,typeAll=false,discOff=0,discErr='';const asked=new Set(),tried=new Set();
+const nap=ms=>new Promise(z=>setTimeout(z,ms)),PIC=new Map((()=>{try{return Object.entries(JSON.parse(store('upci')||'{}'))}catch{return[]}})()),left=()=>S.upc.filter(c=>!GOT.has(c));
+function remember(){const o=Object.fromEntries([...GOT].filter(([,v])=>v.length).slice(-1500));store('upcs',JSON.stringify(o));store('upci',JSON.stringify(Object.fromEntries([...PIC].slice(-1500))))}
+const addN=(c,l)=>{GOT.set(c,[...new Set([...(GOT.get(c)||[]),...l])]);remember();codes()};
+async function disc(c){
+  const k=store('dkey');if(!k||Date.now()<discOff)return null;
+  try{const q=await fetch(DISC+(c.length===13?c[0]==='0'?c.slice(1):'ean/'+c:c),{headers:{'x-api-key':k}});
+    if(q.status===404)return null;if(!q.ok){discErr=q.status===429?'Your disc database lookups are used up for now.':q.status===401||q.status===403?'The disc database did not accept that key.':'The disc database had a problem.';discOff=Date.now()+6e5;return null}
+    let d=await q.json();discErr='';d=d?.data??d;if(Array.isArray(d))d=d[0];if(!d||typeof d.title!=='string'||!d.title)return null;
+    const y=yr(String(d.year??'')),x=String(d.special_features||'').replace(/[()[\]]/g,' ').trim();return[`${d.title} (${d.format||''})${y?` [${y}]`:''}`,...(x?[`${d.title} (${x})`]:[])];
+  }catch{discErr='The disc database did not answer.';discOff=Date.now()+6e5;return null}
+}
+async function kick(){for(const c of left())if(!asked.has(c)){asked.add(c);const l=await disc(c);if(l)addN(c,l)}return pump()}
+function pump(){return pumping??=(async()=>{upErr=null;let full=0;const base=store('helper');if(!base){upErr={code:'helper'};codes();return}
+  for(;;){
+    let c=left()[0],m=null;
+    if(!c){if(!ready||$('dEd').open)return;m=wants().find(x=>!tried.has(x.id));if(!m)return;c=m.upc;if(PIC.has(c)){tried.add(m.id);await learn(c,m.id);continue}}
+    const now=Date.now();sent=sent.filter(t=>now-t<WINDOW);if(sent.length>=6){await nap(sent[0]+WINDOW-now);continue}
+    sent.push(Date.now());let q;
+    try{q=await fetch(base+(base.includes('?')?'&':'?')+'upc='+c)}catch{upErr={code:'upcfail'};codes();return}
+    if(q.status===429){if(full>=WAITS.length){upErr={code:'upcrate'};codes();return}await nap(WAITS[full++]);continue}
+    if(!q.ok&&q.status!==404){upErr={code:'upcfail'};codes();return}full=0;
+    let j={};try{j=await q.json()}catch{upErr={code:'upcfail'};codes();return}
+    if(j.v===2)PIC.set(c,(j.items?.[0]?.images||[]).map(u=>String(u).replace(/^http:/,'https:')).filter(okS).slice(0,6));
+    addN(c,[j.items?.[0]?.title,...(j.items?.[0]?.offers||[]).map(o=>o.title)].filter(x=>typeof x==='string'&&x));
+    if(m){tried.add(m.id);if(j.v!==2)return;await learn(c,m.id)}
+  }
+})().catch(()=>{}).finally(()=>{pumping=null})}
+setTimeout(kick,2500);setInterval(kick,18e4);
+/* add edition and artwork to a movie already on the shelf */
+const gain=c=>{const ed=edition(GOT.get(c)||[]),im=PIC.get(c)||[],st=(GOT.get(c)||[]).some(x=>/steel\s?book/i.test(x));return{ed,im,st}};
+async function learn(c,id){const m=ms.find(x=>id?x.id===id:x.upc===c);if(!m)return;const g=gain(c),b=body(m),st=b.steel||g.st;await put(m.id,{...b,upc:b.upc||c,ed:b.ed||g.ed,steel:st,...(PIC.has(c)&&!b.shops?shopOf(g.im,b.ed||g.ed,st):{})})}
+const wants=()=>ms.filter(m=>m.upc&&!m.set&&!m.shops);
+async function lookup(F,loc){
+  const all=[...S.upc],hit=new Map(),err=null,cs=typeAll?all:all.filter(c=>GOT.has(c));typeAll=false;say('Matching titles.');
+  for(const u of cs){const names=GOT.get(u)||[],P=names.map(product),p=P.find(x=>x.title);if(!p)continue;let sp=null;
+    const sb=names.some(x=>/steel\s?book/i.test(x)),f=P.map(x=>x.format).filter(Boolean),b=f.includes('4K')&&f.filter(x=>x==='4K').length>=f.length/2?'4K':f.find(x=>x!=='4K')||f[0]||null;let t=null;
+    try{sp=splitPart(p.title);if(sp){const h=(await search(p.title,p.year,true))[0];if(h&&close(p.title,null,h)){t=h;sp=null}else{t=(await search(sp.base)).find(x=>x.tv&&close(sp.base,null,x))||null;if(!t)sp=null}}
+      const w=p.title.split(' ');for(let k=0;k<3&&!t&&w.length-k>0;k++)t=(await search(w.slice(0,w.length-k).join(' '),p.year))[0];
+      for(const o of [...new Set(P.map(x=>x.title))].filter(x=>x&&x!==p.title).slice(0,3))if(!t)t=(await search(o,p.year))[0]}catch{}
+    hit.set(u,{title:t?sp?`${t.title}: ${sp.part}`:t.title:p.title,year:t?.year||p.year,format:b,unsure:!t,steel:sb,slip:names.some(x=>/slip\s?(cover|case)/i.test(x)),ed:edition(names),shops:PIC.get(u)||[]})}
+  const skip=all.length-cs.length;
+  return{err,skip,out:cs.map(u=>{const m=hit.get(u);return m?{title:m.title,year:m.year,format:m.format||F,gf:!m.format,genre:'',loc,upc:u,unsure:m.unsure,steel:m.steel,slip:m.slip,ed:m.ed,shops:m.shops}:{title:'',year:null,format:F,gf:true,genre:'',loc,upc:u,miss:true,wait:!GOT.has(u)}})};
+}
+
+/* add */
+function tab(t){S.tab=t;for(const[k,i]of[['upc','tUpc'],['list','tList'],['one','tOne']])$(i).hidden=k!==t;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));if(t!=='upc')stopCam();else lib().catch(()=>{});$('next').hidden=t==='one';$('next').textContent=t==='upc'?lookTxt():'Check the list';say(t==='one'&&!sample?'Add your TMDB key in Settings to search for movies.':t==='upc'&&!store('helper')&&!store('dkey')?'Barcode lookup needs the helper address in Settings. You can still scan and type the titles.':'');$('next').disabled=busy||(t==='upc'&&!S.upc.length);codes()}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{if(!busy){tab(b.dataset.t);snap()}});
+function openAdd(t){$('bSteel').checked=$('bSlip').checked=false;$('bWish').checked=S.view==='wish';S.rev=null;step();tab(t||S.tab);$('dAdd').showModal()}
+$('add').onclick=()=>openAdd();
+$('empty').onclick=e=>{const g=e.target.dataset.go;if(!g||!col)return;if(g==='one')$('oTitle').value=S.q.trim();openAdd(g)};
+function step(){$('step1').hidden=!!S.rev;$('step2').hidden=!S.rev;if(S.rev)rows()}
+function check(r){
+  const same=ms.map(m=>[close(r.title,yr(String(r.year??'').trim()),m),m]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]),hit=same.find(x=>fmt(x[1].format)===r.format&&!!x[1].steel===!!r.steel&&!(r.ed&&x[1].ed&&key(r.ed)!==key(x[1].ed)))?.[1];const o=hit&&!hit.wish&&r.upc&&(!hit.upc||hit.upc===r.upc)&&((r.ed&&!hit.ed)||(r.shops?.length&&!hit.shops)||!hit.upc);r.up=!!o;
+  r.dup=!!hit;r.own=hit&&!hit.wish?hit.id:null;r.note=hit?(hit.wish?`on your wish list as ${hit.title}`:key(hit.title)===key(r.title)?'':`matches ${hit.title}`):same[0]?`you have this on ${fmt(same[0][1].format)}${same[0][1].steel?' steelbook':''}`:'';
+}
+function review(list){
+  const have=new Set();
+  S.rev=list.map(m=>{const x={...m,steel:!!m.steel||$('bSteel').checked,slip:!!m.slip||$('bSlip').checked};check(x);const k=key(x.title)+'|'+x.format+'|'+x.steel;if(key(x.title)&&have.has(k)){x.dup=true;x.note='listed twice'}have.add(k);x.on=!x.dup;return x});step();snap();
+}
+function rows(){
+  const d=S.rev.filter(r=>r.dup).length,g=S.rev.filter(r=>r.gf).length;
+  $('rNote').textContent=`Found ${S.rev.length}. Fix anything that looks wrong and untick what you don't want.`+(d?` ${d} left unticked because you seem to have ${d===1?'it':'them'} already.`:'')+(g?` ${g} ${g===1?'has a guessed format, so check it':'have guessed formats, so check them'}.`:'');
+  $('rows').innerHTML=S.rev.map((r,i)=>`<div class="r"><input type="checkbox" data-i="${i}" data-k="on" ${r.on?'checked':''} aria-label="Include"><input data-i="${i}" data-k="title" value="${E(r.title)}" aria-label="Title"><input data-i="${i}" data-k="year" value="${E(r.year||'')}" placeholder="Year" inputmode="numeric" maxlength="4" aria-label="Year"><div><select data-i="${i}" data-k="format" class="${r.gf?'gs':''}" aria-label="Format">${FM.map(f=>`<option ${f===r.format?'selected':''}>${f}</option>`).join('')}</select><label class="sbk"><input type="checkbox" data-i="${i}" data-k="steel" ${r.steel?'checked':''}>Steelbook</label><label class="sbk"><input type="checkbox" data-i="${i}" data-k="slip" ${r.slip?'checked':''}>Slip</label>${r.upc?`<input data-i="${i}" data-k="ed" value="${E(r.ed||'')}" placeholder="Edition, if any" aria-label="Edition" class="edi">`:''}${r.shops?.length?`<img class="thm" src="${E(r.shops[0])}" alt="Box art from the listing" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<p>${r.own?`<b class="ow">You already own this on ${E(r.format)}${r.steel?' steelbook':''}.</b> ${r.up&&(r.ed||r.shops?.length)?'Saving adds the edition and artwork to it. ':''}`:''}${r.gf?'<b>Format is a guess</b> ':''}${E([r.genre,r.note,r.miss&&'barcode '+r.upc+(r.wait?', type the title':' was not found, type the title'),r.unsure&&'hard to read, please check'].filter(Boolean).join(' · '))}</p></div></div>`).join('');n2();
+}
+const n2=()=>{const n=S.rev.filter(r=>r.on&&r.title.trim()).length,u=S.rev.filter(r=>r.up&&!r.on).length;$('saveAll').textContent=n?`Add ${n} disc${n>1?'s':''}${u?`, update ${u}`:''}`:u?`Update ${u}`:'Nothing ticked';$('saveAll').disabled=!(n||u)||busy};
+$('rows').oninput=e=>{const{i,k}=e.target.dataset;if(i===undefined)return;const x=S.rev[i];x[k]=k==='on'||k==='steel'||k==='slip'?e.target.checked:e.target.value;if(k==='format'||k==='steel'){if(k==='format')x.gf=false;check(x);x.on=!x.dup;rows()}n2();snap()};
+$('back').onclick=()=>{if(!busy){S.rev=null;step();snap()}};
+const FAIL={key:'Your TMDB key is missing or was not accepted. Check it in Settings.',rate:'TMDB is busy. Wait a minute and try again.',net:"Couldn't reach TMDB. Check your connection.",helper:'Set up the barcode helper in Settings, or type the titles in.',oldhelper:'Your barcode helper on Cloudflare needs the new code before it can send artwork.',upcrate:'The free barcode database has hit its limit for now, so it will try again later.',upcfail:"The barcode helper didn't answer. Check its address in Settings, or type the titles in."};
+let byHand=false;$('hand').onclick=async()=>{byHand=true;await $('next').onclick();byHand=false};
+$('next').onclick=async()=>{
+  if(busy)return;const F=$('bFmt').value,loc=$('bLoc').value.trim();
+  if(byHand){
+    const title=$('oTitle').value.trim();if(!title)return say('Give it a title first.');
+    const m={title,year:yr($('oYear').value.trim()),format:F,genre:$('oGenre').value.trim(),loc};
+    const same=ms.find(x=>close(title,m.year,x)&&fmt(x.format)===F&&!!x.steel===$('bSteel').checked);if(same&&S.ok!==title){S.ok=title;return say(`${same.title} is already on your ${same.wish?'wish list':'shelf'} in this format. Tap Add disc again if this is a different one.`)}
+    busy=true;$('next').disabled=true;
+    try{const id=col.doc().id;await put(id,{...m,lent:'',notes:'',seen:false,added:Date.now(),wish:$('bWish').checked,steel:$('bSteel').checked,slip:$('bSlip').checked,det:1,hand:true});if(byHand){busy=false;$('oTitle').value=$('oYear').value=$('oGenre').value='';sr=[];drawR();$('dAdd').close();openEd(id);toast('Added. Fill in what you like, or take a cover photo.');return}for(const i of['oTitle','oYear','oGenre'])$(i).value='';say(`Added ${title}. Type the next one, or close.`);$('oTitle').focus()}catch(e){say(why(e))}
+    busy=false;$('next').disabled=false;snap();return;
+  }
+  if(S.tab==='upc'){
+    if(!S.upc.length)return;stopCam();busy=true;$('next').disabled=true;
+    const{out,err,skip}=await lookup(F,loc);busy=false;const why2=err?FAIL[err.code]||'Some lookups failed.':'';
+    if(!out.length){codes();return say(why2||'Stopped. Your scans are still here.')}
+    say('');review(out);if(skip)$('rNote').textContent+=` ${skip} more ${skip===1?'is':'are'} not looked up yet. ${skip===1?'It stays':'They stay'} in your scan list for after this.`;if(why2)$('rNote').textContent+=' '+why2;
+    return;
+  }
+  if(S.tab==='list'){
+    const l=$('paste').value.split('\n').map(s=>s.trim()).filter(Boolean).map(s=>{const m=s.match(/^(.*?)[\s,]*[(\[]?((?:19|20)\d\d)[)\]]?$/);return m&&m[1].trim()?{title:m[1].trim(),year:+m[2],format:F,genre:'',loc}:{title:s,year:null,format:F,genre:'',loc}});
+    return l.length?review(l):say('Paste at least one title.');
+  }
+};
+$('saveAll').onclick=async()=>{
+  if(busy)return;busy=true;$('saveAll').disabled=true;$('back').disabled=true;
+let ups=0;for(const r of S.rev)if(r.up&&!r.on&&r.own)try{const m=ms.find(x=>x.id===r.own);if(m&&r.ed&&!m.ed)await put(m.id,{...body(m),ed:r.ed.trim()});await learn(r.upc,r.own);S.upc=S.upc.filter(c=>c!==r.upc);ups++}catch{}
+  const todo=S.rev.filter(r=>r.on&&r.title.trim()),t0=Date.now();let done=0,err=null;
+  todo.forEach(r=>r.id??=col.doc().id);
+  const q=[...todo];
+  await Promise.all([1,2,3].map(async()=>{while(q.length&&!err){const r=q.shift();try{await put(r.id,{title:r.title.trim(),year:yr(String(r.year??'').trim()),format:r.format,genre:r.genre||'',loc:r.loc||'',lent:'',notes:'',seen:false,added:t0,wish:$('bWish').checked,steel:!!r.steel,slip:!!r.slip,...(r.upc?{upc:r.upc,ed:(r.ed||'').trim(),...(PIC.has(r.upc)?shopOf(r.shops||[],r.ed,r.steel):{})}:{})});r.ok=true;done++;if(r.upc)S.upc=S.upc.filter(c=>c!==r.upc);$('saveAll').textContent=`Saving ${done} of ${todo.length}`}catch(e){err=e}}}));
+  busy=false;$('back').disabled=false;
+  if(err){S.rev=S.rev.filter(r=>!r.ok);rows();$('rNote').textContent=`Saved ${done}. ${why(err)} The rest are still here.`}
+  else{S.rev=null;$('paste').value='';$('dAdd').close();step();toast(done?`Added ${done} disc${done===1?'':'s'}${ups?`, updated ${ups}`:''}. Filling in the details now.`:`Updated ${ups}`);fill(todo.map(r=>r.id))}
+  snap();
+};
+$('dAdd').addEventListener('close',()=>{stopCam();snap()});
+$('dAdd').addEventListener('cancel',e=>{if(busy)e.preventDefault()});
+
+/* The Movie Database */
+async function tm(path,q={}){
+  const k=store('tmdb');if(!k)throw{code:'key'};const u=new URL('https://api.themoviedb.org/3/'+path),v4=k.startsWith('eyJ');for(const[a,b]of Object.entries({language:'en-US',...q}))if(b!=null&&b!=='')u.searchParams.set(a,b);if(!v4)u.searchParams.set('api_key',k);
+  let z;try{z=await fetch(u,v4?{headers:{Authorization:'Bearer '+k}}:{})}catch{throw{code:'net'}}
+  if(z.status===401)throw{code:'key'};if(z.status===429)throw{code:'rate'};if(!z.ok)throw{code:'tmdb'};return z.json();
+}
+const hitOf=(d,tv)=>({id:d.id,tv,title:d.title||d.name||'',year:yr(String(d.release_date||d.first_air_date||'').slice(0,4)),poster:okP(d.poster_path)?d.poster_path:'',pop:d.popularity||0,votes:d.vote_count||0});
+/* best match first: same title, then right year, then the better known one */
+async function search(title,year,raw){
+  const q=String(title||'').trim();if(!q)return[];
+  const[a,b]=await Promise.all([tm('search/movie',{query:q,include_adult:'false'}),tm('search/tv',{query:q,include_adult:'false'}).catch(()=>({results:[]}))]);
+  let l=[...(a.results||[]).map(d=>hitOf(d,false)),...(b.results||[]).map(d=>hitOf(d,true))].filter(d=>d.title);
+  if(!l.length&&!raw&&/[:(\-]/.test(q)){const w=q.split(/\s*[:(]\s*|\s+-\s+/)[0];if(w&&w!==q)return search(w,year,true)}
+  const sc=d=>{const c=close(q,null,{title:d.title}),g=year&&d.year?Math.abs(year-d.year):null;return c*3+(d.title.toLowerCase()===q.toLowerCase()?1:0)+(g===0?3:g===1?2:g===null?0:-Math.min(4,g/3))+Math.min(1.5,Math.log10(1+d.votes)/2.5)-(d.tv?.6:0)-(d.poster?0:.5)};
+  return l.map(d=>[sc(d),d]).sort((x,y)=>y[0]-x[0]).map(x=>x[1]).slice(0,18);
+}
+const engl=(d)=>{const l=(d.images?.posters||[]).filter(p=>okP(p.file_path)),r=(x,y)=>(y.vote_average||0)*Math.min(1,(y.vote_count||0)/5)-(x.vote_average||0)*Math.min(1,(x.vote_count||0)/5);return[...l.filter(p=>p.iso_639_1==='en').sort(r),...l.filter(p=>!p.iso_639_1).sort(r)].map(p=>p.file_path)};
+const full=(id,tv)=>tm((tv?'tv/':'movie/')+id,{append_to_response:'credits,images',include_image_language:'en,null'});
+async function details(id,tv){
+  const d=await full(id,tv),ps=engl(d),main=okP(d.poster_path)?d.poster_path:'';
+  return{tm:id,tv:!!tv,title:d.title||d.name||'',year:yr(String(d.release_date||d.first_air_date||'').slice(0,4)),genre:(d.genres||[]).map(g=>g.name).join(', ').slice(0,80),dir:names(tv?(d.created_by||[]).map(x=>x.name):(d.credits?.crew||[]).filter(x=>x.job==='Director').map(x=>x.name)),cast:names((d.credits?.cast||[]).slice(0,6).map(x=>x.name)),mins:mn(d.runtime),seasons:(d.seasons||[]).filter(x=>x.season_number>0).map(x=>({n:x.season_number,name:x.name||'Season '+x.season_number,eps:x.episode_count||0,year:yr(String(x.air_date||'').slice(0,4)),poster:okP(x.poster_path)?x.poster_path:''})),plot:String(d.overview||'').slice(0,900),poster:ps.includes(main)?main:ps[0]||main};
+}
+const merge=(b,d,all)=>({...b,tm:d.tm,tv:d.tv,...(d.part?{part:d.part}:{}),year:(!all&&b.year)||d.year||null,genre:(!all&&b.genre)||d.genre,dir:!all&&names(b.dir).length?b.dir:d.dir,cast:!all&&names(b.cast).length?b.cast:d.cast,mins:(!all&&b.mins)||d.mins||b.mins||null,plot:(!all&&b.plot)||d.plot,poster:(!all&&b.poster)||d.poster,det:1});
+const NUM={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10};
+function splitPart(t){const m=String(t).match(/^(.+?)[\s:,\-–]+((?:the\s+)?complete\s+(?:series|collection)|(vol(?:ume)?|season|series|part)\.?\s*(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten))\b.*$/i);if(!m)return null;if(!m[3])return{base:m[1],part:/coll/i.test(m[2])?'Complete collection':'Complete series'};const n=NUM[m[4].toLowerCase()]||+m[4];return{base:m[1].trim(),part:(/^vol/i.test(m[3])?'Volume ':/^part/i.test(m[3])?'Part ':'Season ')+n,n}}
+/* a show entry for one season or volume */
+function partOf(d,part){const n=/^Season (\d+)$/.exec(part||'')?.[1],z=n&&(d.seasons||[]).find(x=>x.n===+n);return{...d,title:part?`${d.title}: ${part}`:d.title,part:part||undefined,year:z?.year||d.year,poster:z?.poster||d.poster}}
+let more=[];
+async function fill(ids,force){
+  if(!sample||!ids.length)return;if(filling){more.push(...ids);return}filling=true;draw();
+  const q=[...ids],no=[];let n=0,err=null;
+  await Promise.all([1,2,3].map(async()=>{while(q.length&&!err){const id=q.shift(),m=ms.find(x=>x.id===id);if(!m||m.set||(m.det&&!force))continue;
+    try{let k=m.tm,tv=m.tv;if(!k){const h=(await search(m.title,m.year))[0];if(h&&(close(m.title,m.year,h)||close(m.title,null,h)&&!m.year||h.year&&h.year===m.year&&!(h.tv&&splitPart(m.title)))){k=h.id;tv=h.tv}}
+      let pt=m.part;if(!k){const sp=splitPart(m.title);if(sp){const h=(await search(sp.base,null)).find(x=>x.tv&&close(sp.base,null,x));if(h){k=h.id;tv=true;pt=sp.part}}}
+      if(!k){no.push(m.title);const now=ms.find(x=>x.id===id);if(now)await put(id,{...body(now),det:1});continue}
+      const d=partOf(await details(k,tv),tv?pt:null),now=ms.find(x=>x.id===id);if(now){await put(id,merge(body(now),d,force));n++}
+    }catch(e){if(e?.code==='tmdb'){no.push(m.title)}else err=e}}}));
+  filling=false;draw();
+  if(err)toast(FAIL[err.code]||'Some details could not be filled in. Try again.');else if(no.length)toast(`No match for ${no.slice(0,2).join(' or ')}${no.length>2?` and ${no.length-2} more`:''}. Open it, tap Edit, then Find it.`);else if(n)toast(`Posters and details added for ${n} movie${n===1?'':'s'}`);
+  if(more.length){const l=more;more=[];fill(l)}
+}
+const tile=(d,i,own)=>`<button type="button" data-i="${i}">${okS(d.shop)?`<img src="${E(d.shop)}" style="object-fit:contain;background:#fff" alt="" referrerpolicy="no-referrer" onerror="this.closest('button').remove()">`:d.poster?`<img src="${IMG}w185${d.poster}" alt="" loading="lazy">`:`<span class="no">${E(d.title)}</span>`}<span>${E(d.title)}<br><small>${E([d.year,d.tv?'TV':''].filter(Boolean).join(' · '))}</small>${own?`<br><span class="y">${E(own)}</span>`:''}</span></button>`;
+/* seasons and volumes */
+let vo=null;
+const PN=()=>vo?[...vo.on,...($('voT').value.trim()?[$('voT').value.trim().slice(0,60)]:[])]:[];
+function voDraw(){$('voS').innerHTML=vo.d.seasons.length?`<h3>Seasons</h3><div class="pg">${vo.d.seasons.map(z=>`<button data-p="Season ${z.n}" class="${vo.on.has('Season '+z.n)?'on':''}">${z.poster||vo.d.poster?`<img src="${IMG}w185${z.poster||vo.d.poster}" alt="" loading="lazy">`:`<span class="no">${E(z.name)}</span>`}<span>${E(z.name)}<br><small>${E([z.year,z.eps?z.eps+' episodes':''].filter(Boolean).join(' · '))}</small>${vo.has('Season '+z.n)?'<br><span class="y">You have this</span>':''}</span></button>`).join('')}</div>`:'';
+  $('voV').innerHTML=Array.from({length:12},(_,i)=>'Volume '+(i+1)).map(p=>`<button data-p="${p}" class="${vo.on.has(p)?'on':''}" aria-label="${p}${vo.has(p)?', you have this':''}">${p.slice(7)}${vo.has(p)?' ✓':''}</button>`).join('');voN()}
+function voN(){const n=PN().length;$('voA').disabled=!n;$('voA').textContent=n>1?`Add ${n}`:'Add'}
+async function pickTV(h,add,has){if(busy)return false;busy=true;let d;try{d=await details(h.id,true)}finally{busy=false}
+  return new Promise(ok=>{vo={d,on:new Set(),has,add,ok,n:0};$('hVo').textContent=d.title;$('voT').value='';$('voM').textContent='';voDraw();$('dVo').showModal();$('dVo').scrollTop=0})}
+$('voS').onclick=$('voV').onclick=e=>{const p=e.target.closest('[data-p]')?.dataset.p;if(!p)return;vo.on.has(p)?vo.on.delete(p):vo.on.add(p);const y=$('dVo').scrollTop;voDraw();$('dVo').scrollTop=y};
+$('voT').oninput=voN;
+async function voGo(l){if(busy||!vo)return;busy=true;const o=vo;$('voA').disabled=true;try{for(const p of l){$('voM').textContent=`Adding ${p||'the series'}.`;await o.add(partOf(o.d,p));o.n++;if(p)o.on.delete(p)}busy=false;$('dVo').close()}catch(e){$('voM').textContent=why(e);busy=false;voDraw()}}
+$('voA').onclick=()=>voGo(PN());$('voW').onclick=()=>voGo(['']);
+$('dVo').onclose=()=>{const o=vo;vo=null;o?.ok(o.n)};
+/* type a title, tap the poster */
+let sr=[],st=0,sn=0;
+const mine=d=>{const m=ms.filter(x=>!x.set&&x.tm?x.tm===d.id&&!!x.tv===d.tv:close(d.title,d.year,x)===2);return m.length?(m.every(x=>x.wish)?'On wish list':d.tv&&m.some(x=>x.part)?'You have '+m.filter(x=>x.part&&!x.wish).map(x=>x.part.replace(/^(Volume|Season) /,(_,k)=>k[0]+k.slice(1,3).toLowerCase()+' ')).slice(0,6).join(', '):'Owned on '+[...new Set(m.filter(x=>!x.wish).map(x=>fmt(x.format)))].join(', ')):''};
+const drawR=()=>$('tmR').innerHTML=sr.map((d,i)=>tile(d,i,mine(d))).join('');
+$('oTitle').oninput=()=>{clearTimeout(st);const q=$('oTitle').value.trim(),me=++sn;if(q.length<2){sr=[];drawR();return}st=setTimeout(async()=>{try{const l=await search(q);if(me!==sn)return;sr=l;drawR();say(l.length?'Tap a poster to add it. Set the format first.':'No matches. Check the spelling or add it by hand.')}catch(e){if(me===sn)say(FAIL[e.code]||'Search failed. Try again.')}},350)};
+$('tmR').onclick=async e=>{const b=e.target.closest('button'),d=b&&sr[b.dataset.i];if(!d||busy)return;const F=$('bFmt').value,w=$('bWish').checked,sb=$('bSteel').checked,sp0=$('bSlip').checked;
+  if(d.tv){const loc=$('bLoc').value.trim();say('Loading the seasons.');try{const n=await pickTV(d,x=>put(col.doc().id,{title:x.title,format:F,loc,lent:'',notes:'',seen:false,added:Date.now(),wish:w,steel:sb,slip:sp0,...merge({},x,true)}),p=>ms.some(m=>m.tm===d.id&&m.tv&&m.part===p&&!!m.wish===w));if(n){$('oTitle').value='';sr=[];$('bSteel').checked=$('bSlip').checked=false;say(`Added ${n} from ${d.title}. Type the next one, or close.`)}else say('Tap a poster to add it.');drawR()}catch(x){say(FAIL[x?.code]||why(x))}return}
+  const dup=ms.find(m=>!m.set&&m.tm===d.id&&!!m.tv===d.tv&&fmt(m.format)===F&&!!m.wish===w&&!!m.steel===$('bSteel').checked);
+  if(dup)return say(`You already have ${d.title} ${dup.steel?'as a steelbook ':''}in this format.`);busy=true;say(`Adding ${d.title}.`);
+  try{const x=await details(d.id,d.tv);await put(col.doc().id,{title:x.title,format:F,loc:$('bLoc').value.trim(),lent:'',notes:'',seen:false,added:Date.now(),wish:w,steel:sb,slip:sp0,...merge({},x,true)});navigator.vibrate?.(40);$('oTitle').value='';sr=[];drawR();say(`Added ${x.title} on ${F}${$('bSteel').checked?' steelbook':''}. Type the next one, or close.`);$('bSteel').checked=$('bSlip').checked=false;$('oTitle').focus()}catch(x){say(FAIL[x?.code]||why(x))}busy=false};
+async function shrink(f,max=2000){const b=await createImageBitmap(f),k=Math.min(1,max/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width,c.height);return c}
+const jpg=(c,q=.85)=>new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no({code:'image'}),'image/jpeg',q));
+/* photo cleanup: neutral whites, deeper blacks, lifted midtones, with limits so the art keeps its own colours */
+function tidy(c){
+  const x=c.getContext('2d'),im=x.getImageData(0,0,c.width,c.height),p=im.data,H=[0,1,2].map(()=>new Uint32Array(256)),N=p.length/4;
+  for(let i=0;i<p.length;i+=4)for(let k=0;k<3;k++)H[k][p[i+k]]++;
+  const q=(h,f)=>{let t=0;for(let v=0;v<256;v++){t+=h[v];if(t>=N*f)return v}return 255};
+  const l0=Math.min(26,...H.map(h=>q(h,.004))),lo=[l0,l0,l0],hi=H.map(h=>q(h,.993)),top=Math.max(...hi);
+  const g=hi.map((h,k)=>Math.min(1.75,245/Math.max(60,h-lo[k]))),m=Math.min(...g);
+  const G=g.map(v=>m+Math.min(v-m,m*.24)*.8);G[1]=Math.max(G[1],(G[0]+G[2])/2);
+  let sum=0;const L=G.map((v,k)=>Float32Array.from({length:256},(_,i)=>Math.max(0,Math.min(255,(i-lo[k])*v))));
+  for(let i=0;i<p.length;i+=4)sum+=.3*L[0][p[i]]+.59*L[1][p[i+1]]+.11*L[2][p[i+2]];
+  const mean=sum/N/255,gm=Math.max(.78,Math.min(1,Math.log(.4)/Math.log(Math.max(.05,Math.min(.95,mean)))));
+  const T=L.map(l=>Uint8ClampedArray.from(l,v=>255*Math.pow(v/255,gm)));
+  for(let i=0;i<p.length;i+=4){p[i]=T[0][p[i]];p[i+1]=T[1][p[i+1]];p[i+2]=T[2][p[i+2]]}
+  const W=c.width,H2=c.height,o=p.slice();
+  for(let y=1;y<H2-1;y++)for(let X=1;X<W-1;X++){const i=(y*W+X)*4;for(let k=0;k<3;k++){const j=i+k;const e=o[j]*4-o[j-4]-o[j+4]-o[j-W*4]-o[j+W*4];if(e>14||e<-14)p[j]=o[j]+Math.max(-16,Math.min(16,e*.09))}}
+  x.putImageData(im,0,0);return c;
+}
+const fixOn=()=>true;
+/* pull the four corners of a case square, so tilted cases come out straight */
+function warp(c,q,w,h){
+  const[[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=q,dx1=x1-x2,dx2=x3-x2,sx=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,sy=y0-y1+y2-y3,D=dx1*dy2-dx2*dy1||1,g=(sx*dy2-dx2*sy)/D,k=(dx1*sy-sx*dy1)/D,a=x1-x0+g*x1,b=x3-x0+k*x3,d=y1-y0+g*y1,e=y3-y0+k*y3;
+  const X=q.map(p=>p[0]),Y=q.map(p=>p[1]),L=Math.max(0,Math.floor(Math.min(...X))-1),U=Math.max(0,Math.floor(Math.min(...Y))-1),R=Math.min(c.width,Math.ceil(Math.max(...X))+2),B=Math.min(c.height,Math.ceil(Math.max(...Y))+2),f=Math.min(1,1.6*w/(R-L)),t=document.createElement('canvas'),W=t.width=Math.max(2,(R-L)*f|0),H=t.height=Math.max(2,(B-U)*f|0),tx=t.getContext('2d');
+  tx.imageSmoothingQuality='high';tx.drawImage(c,L,U,R-L,B-U,0,0,W,H);
+  const S0=tx.getImageData(0,0,W,H).data,o=document.createElement('canvas');o.width=w;o.height=h;const ox=o.getContext('2d'),im=ox.createImageData(w,h),P=im.data;
+  for(let j=0,i=0;j<h;j++)for(let n=0;n<w;n++,i+=4){
+    const u=(n+.5)/w,v=(j+.5)/h,z=g*u+k*v+1,sxx=Math.max(0,Math.min(W-1.001,((a*u+b*v+x0)/z-L)*f-.5)),syy=Math.max(0,Math.min(H-1.001,((d*u+e*v+y0)/z-U)*f-.5)),ix=sxx|0,iy=syy|0,fx=sxx-ix,fy=syy-iy,A=(iy*W+ix)*4;
+    for(let m=0;m<3;m++)P[i+m]=(S0[A+m]*(1-fx)+S0[A+4+m]*fx)*(1-fy)+(S0[A+W*4+m]*(1-fx)+S0[A+W*4+4+m]*fx)*fy;P[i+3]=255;
+  }
+  ox.putImageData(im,0,0);return o;
+}
+function cut(r){
+  const cx=r.q.reduce((a,p)=>a+p[0],0)/4,cy=r.q.reduce((a,p)=>a+p[1],0)/4,q=r.q.map(([x,y])=>[Math.max(0,Math.min(r.c.width,cx+(x-cx)*r.z)),Math.max(0,Math.min(r.c.height,cy+(y-cy)*r.z))]),len=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),w=Math.max(120,Math.min(600,Math.round((len(q[0],q[1])+len(q[3],q[2]))/2))),o=warp(r.c,q,w,Math.round(w/(r.ar||.78)));
+  return fixOn()&&!r.nofix?tidy(o):o;
+}
+/* find the real edges: walk in from the table on every side, mark where the case starts, fit a line, cross the lines */
+function snapQ(c,q0,range=.09){
+  const xs=q0.map(p=>p[0]),ys=q0.map(p=>p[1]),bw=Math.max(...xs)-Math.min(...xs),bh=Math.max(...ys)-Math.min(...ys),pad=Math.max(bw,bh)*(range+.03),L=Math.max(0,Math.min(...xs)-pad|0),T=Math.max(0,Math.min(...ys)-pad|0),R=Math.min(c.width,Math.max(...xs)+pad|0),B=Math.min(c.height,Math.max(...ys)+pad|0),f=Math.min(1,900/Math.max(R-L,B-T)),t=document.createElement('canvas');
+  t.width=(R-L)*f|0;t.height=(B-T)*f|0;if(t.width<60||t.height<60)return q0;const x=t.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(c,L,T,R-L,B-T,0,0,t.width,t.height);
+  const W=t.width,H=t.height,D=x.getImageData(0,0,W,H).data,px=(X,Y)=>{X=Math.round(X);Y=Math.round(Y);if(X<0||Y<0||X>=W||Y>=H)return null;const i=(Y*W+X)*4;return[D[i],D[i+1],D[i+2]]},med=a=>a.sort((m,n)=>m-n)[a.length>>1];
+  let q=q0.map(([X,Y])=>[(X-L)*f,(Y-T)*f]);const size=Math.min(bw,bh)*f;let good=0;
+  for(const rg of[range,range*.45]){
+    const cx=q.reduce((a,p)=>a+p[0],0)/4,cy=q.reduce((a,p)=>a+p[1],0)/4,ln=[];good=0;
+    for(let k=0;k<4;k++){
+      const[a,b]=[q[k],q[(k+1)%4]],len=Math.hypot(b[0]-a[0],b[1]-a[1])||1,ux=(b[0]-a[0])/len,uy=(b[1]-a[1])/len;let nx=uy,ny=-ux;if((a[0]-cx)*nx+(a[1]-cy)*ny<0){nx=-nx;ny=-ny}
+      const M=Math.max(6,Math.round(size*rg)),N=72,pr=[],bg=[[],[],[]];
+      for(let n=0;n<N;n++){const s=len*(.05+.9*n/(N-1)),row=[];for(let o=M;o>=-M;o--){const X=a[0]+ux*s+nx*o,Y=a[1]+uy*s+ny*o,v=[0,0,0];let ct=0;for(const d of[-1,0,1]){const g=px(X+ux*d*1.5,Y+uy*d*1.5);if(g){v[0]+=g[0];v[1]+=g[1];v[2]+=g[2];ct++}}row.push(ct?v.map(z=>z/ct):null)}pr.push([s,row]);for(let i=0;i<Math.max(2,M*.4);i++)if(row[i])row[i].forEach((z,m)=>bg[m].push(z))}
+      const keep={a,ux,uy,nx,ny,o:0,m:0};ln.push(keep);if(bg[0].length<N)continue;
+      const G=bg.map(v=>med([...v])),dist=v=>Math.abs(v[0]-G[0])+Math.abs(v[1]-G[1])+Math.abs(v[2]-G[2]),nz=[];pr.forEach(([,w])=>{for(let i=0;i<M*.4;i++)if(w[i])nz.push(dist(w[i]))});const th=Math.max(48,Math.min(110,med(nz)*3.2)),pts=[];
+      /* every hard edge after leaving the table counts; soft shadows change too slowly to */
+      const span=Math.max(8,Math.round(size*.06));
+      pr.forEach(([s,w],row)=>{let seen=0,i=0;for(;i<w.length-4;i++){if(!w[i])continue;if(dist(w[i])<th*.6){seen++;continue}if(seen>=2)break}if(i>=w.length-4)return;
+        const g=[];for(let j=Math.max(1,i-3);j<Math.min(w.length-1,i+span);j++)g.push(w[j-1]&&w[j+1]?[j,w[j+1].reduce((z,v,m)=>z+Math.abs(v-w[j-1][m]),0)]:[j,0]);
+        let c=0;for(let j=0;j<g.length&&c<5;j++)if(g[j][1]>=30&&g[j][1]>=(g[j-1]?.[1]||0)&&g[j][1]>(g[j+1]?.[1]||0)){pts.push([s,M-g[j][0],row]);c++}});
+      const rows=new Set(pts.map(p=>p[2])).size;if(rows<N*.35)continue;
+      const tol=Math.max(1.3,size*.004),cand=[];let seed=7,top=0;const rnd=n=>(seed=(seed*1103515245+12345)&0x7fffffff)%n;
+      for(let z=0;z<700;z++){const A=pts[rnd(pts.length)],C=pts[rnd(pts.length)];if(Math.abs(A[0]-C[0])<len*.18)continue;const m=(C[1]-A[1])/(C[0]-A[0]);if(Math.abs(m)>.14)continue;const o=A[1]-m*A[0],u=new Set();for(const p of pts)if(Math.abs(o+m*p[0]-p[1])<tol)u.add(p[2]);if(u.size>top)top=u.size;cand.push([u.size,o+m*len/2,m,o])}
+      if(top<Math.max(N*.3,rows*.4))continue;
+      const pick=cand.filter(v=>v[0]>=top*.78).sort((v,w)=>w[1]-v[1])[0],win=pts.filter(p=>Math.abs(pick[3]+pick[2]*p[0]-p[1])<tol);
+      const n=win.length,sx=win.reduce((z,p)=>z+p[0],0),sy=win.reduce((z,p)=>z+p[1],0),xx=win.reduce((z,p)=>z+p[0]*p[0],0),xy=win.reduce((z,p)=>z+p[0]*p[1],0);keep.m=(n*xy-sx*sy)/(n*xx-sx*sx||1);keep.o=(sy-keep.m*sx)/n;good++;
+    }
+    if(!good)break;
+    const E2=ln.map(l=>({x:l.a[0]+l.nx*l.o,y:l.a[1]+l.ny*l.o,dx:l.ux+l.nx*l.m,dy:l.uy+l.ny*l.m})),nq=[0,1,2,3].map(k=>{const A=E2[(k+3)%4],C=E2[k],d=A.dx*C.dy-A.dy*C.dx;if(Math.abs(d)<.2)return null;const w=((C.x-A.x)*C.dy-(C.y-A.y)*C.dx)/d;return[A.x+A.dx*w,A.y+A.dy*w]});
+    if(nq.some((p,k)=>!p||Math.hypot(p[0]-q[k][0],p[1]-q[k][1])>size*rg*1.9))break;q=nq;
+  }
+  return q.map(([X,Y])=>[Math.max(0,Math.min(c.width,X/f+L)),Math.max(0,Math.min(c.height,Y/f+T))]);
+}
+const rect=(x,y,w,h)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
+/* drag the four corners by hand */
+let ce=null;
+function corners(r){return new Promise(ok=>{const xs=r.q.map(p=>p[0]),ys=r.q.map(p=>p[1]),m=Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys))*.16,x=Math.max(0,Math.min(...xs)-m),y=Math.max(0,Math.min(...ys)-m),w=Math.min(r.c.width,Math.max(...xs)+m)-x,h=Math.min(r.c.height,Math.max(...ys)+m)-y;ce={r,q:r.q.map(p=>[...p]),x,y,w,h,ok,done:false,on:-1};$('dCo').showModal();layout()})}
+function layout(){if(!ce)return;const s=$('coS'),k=Math.min(s.clientWidth/(ce.w),s.clientHeight/(ce.h)),d=Math.min(2,devicePixelRatio||1),v=$('coC');ce.k=k;ce.d=d;v.style.width=ce.w*k+'px';v.style.height=ce.h*k+'px';v.width=ce.w*k*d;v.height=ce.h*k*d;paint()}
+function paint(){
+  const v=$('coC'),g=v.getContext('2d'),{k,d,q,r}=ce,P=q.map(([X,Y])=>[(X-ce.x)*k*d,(Y-ce.y)*k*d]);g.imageSmoothingQuality='high';g.drawImage(r.c,ce.x,ce.y,ce.w,ce.h,0,0,v.width,v.height);
+  g.fillStyle='#0a0408aa';g.beginPath();g.rect(0,0,v.width,v.height);P.forEach((p,i)=>g[i?'lineTo':'moveTo'](...p));g.closePath();g.fill('evenodd');g.lineWidth=2*d;g.strokeStyle='#ff5d52';g.beginPath();P.forEach((p,i)=>g[i?'lineTo':'moveTo'](...p));g.closePath();g.stroke();
+  P.forEach((p,i)=>{g.beginPath();g.arc(...p,(i===ce.on?7:13)*d,0,7);g.fillStyle=i===ce.on?'#0000':'#fff4ecdd';g.fill();g.stroke()});
+  if(ce.on>=0){const[X,Y]=q[ce.on],R=58*d,Z=2.6,left=P[ce.on][0]>v.width/2,cx=left?R+8*d:v.width-R-8*d,cy=P[ce.on][1]>v.height/2?R+8*d:v.height-R-8*d,sr=R/(k*d*Z);g.save();g.beginPath();g.arc(cx,cy,R,0,7);g.fillStyle='#000';g.fill();g.clip();g.drawImage(r.c,X-sr,Y-sr,sr*2,sr*2,cx-R,cy-R,R*2,R*2);const M=p=>[cx+(p[0]-X)*k*d*Z,cy+(p[1]-Y)*k*d*Z];g.beginPath();g.moveTo(...M(q[(ce.on+3)%4]));g.lineTo(cx,cy);g.lineTo(...M(q[(ce.on+1)%4]));g.stroke();g.restore();g.beginPath();g.arc(cx,cy,R,0,7);g.strokeStyle='#fff4ec';g.stroke()}
+}
+$('coC').onpointerdown=e=>{const b=$('coC').getBoundingClientRect(),X=(e.clientX-b.left)/ce.k+ce.x,Y=(e.clientY-b.top)/ce.k+ce.y,o=ce.q.map((p,i)=>[Math.hypot(p[0]-X,p[1]-Y),i]).sort((m,n)=>m[0]-n[0])[0];ce.on=o[1];ce.l=[e.clientX,e.clientY];try{$('coC').setPointerCapture(e.pointerId)}catch{}e.preventDefault();paint()};
+$('coC').onpointermove=e=>{if(!ce||ce.on<0)return;const p=ce.q[ce.on];p[0]=Math.max(0,Math.min(ce.r.c.width,p[0]+(e.clientX-ce.l[0])/ce.k));p[1]=Math.max(0,Math.min(ce.r.c.height,p[1]+(e.clientY-ce.l[1])/ce.k));ce.l=[e.clientX,e.clientY];paint()};
+$('coC').onpointerup=$('coC').onpointercancel=()=>{if(ce){ce.on=-1;paint()}};
+$('coA').onclick=()=>{ce.q=snapQ(ce.r.c,ce.q,.12);paint()};$('coX').onclick=()=>$('dCo').close();
+$('coD').onclick=()=>{ce.r.q=ce.q;ce.r.z=1;ce.done=true;$('dCo').close()};$('dCo').onclose=()=>{const c=ce;ce=null;c?.ok(c.done)};addEventListener('resize',layout);
+/* in-app camera: live view where the browser allows it, otherwise the phone's own camera */
+const CAMS={one:{h:'Line the case up with the frame. Close is fine, you can fix the corners next.',to:'eShot',go:()=>$('eShot').onchange(),max:1,g:true}};
+let shot=null,noCam=false;
+function useFiles(k,fs){const d=new DataTransfer();fs.forEach((b,i)=>d.items.add(new File([b],`photo${i+1}.jpg`,{type:b.type||'image/jpeg'})));$(CAMS[k].to).files=d.files;CAMS[k].go()}
+function nat(k){$('cNat').value='';$('cNat').onchange=()=>{const f=$('cNat').files[0];if(f)useFiles(k,[f])};$('cNat').click()}
+function endCam(){shot?.st?.getTracks().forEach(t=>t.stop());shot?.im.forEach(x=>URL.revokeObjectURL(x.u));shot=null;$('cVid').srcObject=null}
+const box=()=>{const v=$('cVid'),W=v.clientWidth,H=v.clientHeight,k=Math.min(W/v.videoWidth,H/v.videoHeight),w=v.videoWidth*k,h=v.videoHeight*k,gh=Math.min(h*.86,w*.88/.78);return{k,x:(W-w)/2,y:(H-h)/2,gw:gh*.78,gh,gx:(W-gh*.78)/2,gy:(H-gh)/2}};
+function frameBox(){if(!shot||!$('cVid').videoWidth)return;const b=box(),g=$('cg');g.hidden=!shot.o.g;g.style.cssText=`left:${b.gx}px;top:${b.gy}px;width:${b.gw}px;height:${b.gh}px`}
+function strip(){const n=shot.im.length;$('cs').hidden=!n;$('cs').innerHTML=shot.im.map((x,i)=>`<button data-i="${i}" aria-label="Remove photo ${i+1}"><img src="${x.u}" alt=""></button>`).join('');$('cDone').hidden=!n;$('cDone').textContent=`Use ${n} photo${n===1?'':'s'}`;$('cSnap').disabled=n>=shot.o.max;$('cH').textContent=n>=shot.o.max?'That is plenty for one go. Use these, then take more.':n?'Take another, or use what you have.':shot.o.h}
+async function openCam(k){
+  if(busy||shot)return;stopCam();
+  if(noCam||!navigator.mediaDevices?.getUserMedia)return nat(k);
+  const me=shot={k,o:CAMS[k],im:[]};
+  try{
+    const st=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'environment',width:{ideal:3840},height:{ideal:2160}}});
+    if(shot!==me)return st.getTracks().forEach(t=>t.stop());me.st=st;
+  }catch(e){shot=null;noCam=true;if(e?.name==='NotFoundError')return toast('No camera found on this device.');toast("Opening your phone's camera app instead.");return nat(k)}
+  const v=$('cVid'),tr=me.st.getVideoTracks()[0],cp=tr.getCapabilities?.()||{};
+  v.srcObject=me.st;$('dCam').showModal();strip();v.onloadedmetadata=v.onresize=frameBox;v.play().catch(()=>{});
+  if(cp.focusMode?.includes?.('continuous'))tr.applyConstraints({advanced:[{focusMode:'continuous'}]}).catch(()=>{});
+  let on=false;$('cT').hidden=!cp.torch;$('cT').onclick=()=>tr.applyConstraints({advanced:[{torch:on=!on}]}).catch(()=>{});
+}
+addEventListener('resize',frameBox);
+$('cSnap').onclick=async()=>{
+  const me=shot,v=$('cVid');if(!me||me.wait||!v.videoWidth)return;me.wait=true;$('cSnap').disabled=true;let b=null;
+  try{
+    if(!me.o.g&&'ImageCapture'in window)b=await Promise.race([new ImageCapture(me.st.getVideoTracks()[0]).takePhoto().catch(()=>null),new Promise(r=>setTimeout(r,4000,null))]);
+    if(!b){const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);if(me.o.g){const g=box(),X=(g.gx-g.x)/g.k/c.width,Y=(g.gy-g.y)/g.k/c.height,w=g.gw/g.k/c.width,h=g.gh/g.k/c.height;oneQ=[[X,Y],[X+w,Y],[X+w,Y+h],[X,Y+h]]}b=await jpg(c,.93)}
+  }catch{}
+  me.wait=false;if(shot!==me)return;if(!b){$('cSnap').disabled=false;$('cH').textContent="That one didn't save. Try again.";return}
+  navigator.vibrate?.(40);if(me.o.max===1){$('dCam').close();return useFiles(me.k,[b])}
+  me.im.push({b,u:URL.createObjectURL(b)});strip();
+};
+$('cs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const[x]=shot.im.splice(+b.dataset.i,1);URL.revokeObjectURL(x.u);strip()};
+$('cDone').onclick=()=>{const{k,im}=shot;$('dCam').close();useFiles(k,im.map(x=>x.b))};
+$('cX').onclick=()=>$('dCam').close();$('dCam').onclose=endCam;
+document.querySelectorAll('[data-cam]').forEach(b=>b.onclick=()=>openCam(b.dataset.cam));
+
+let oneQ=null;
+async function savePhoto(id,r,msg){busy=true;try{const p=await keepPhoto(await jpg(cut(r),.86)),m=ms.find(x=>x.id===id);if(m){await put(id,{...body(m),photo:p});if(S.edit===id)edArt(ms.find(x=>x.id===id))}toast(msg)}catch(e){toast(why(e))}busy=false}
+$('eShot').onchange=async()=>{const f=$('eShot').files[0],id=S.edit,n=oneQ;oneQ=null;if(!f||!id||busy)return;let r;try{const c=await shrink(f,3000),ar=fmt(ms.find(x=>x.id===id)?.format)==='DVD'?.71:.78,w=Math.min(c.width*.86,c.height*.86*ar),h=w/ar,q=n?n.map(([x,y])=>[x*c.width,y*c.height]):rect((c.width-w)/2,(c.height-h)/2,w,h);r={c,q:snapQ(c,q,n?.12:.2),z:1,ar}}catch(e){$('eShot').value='';return toast("That photo couldn't be opened. Try another one.")}
+  if(await corners(r))await savePhoto(id,r,'Cover photo saved');$('eShot').value=''};
+$('eNoP').onclick=async()=>{const m=ms.find(x=>x.id===S.edit);if(!m||busy)return;busy=true;const{photo,...d}=body(m);try{await put(m.id,d);edArt({...d,id:m.id});toast('Photo removed')}catch(e){toast(why(e))}busy=false};
+/* box sets */
+let bid=null,bl=[],bn=0,bt=0;
+const bmsg=t=>$('bxM').textContent=t,inBox=d=>kids(bid).some(x=>x.tm===d.id&&!!x.tv===!!d.tv);
+function openBox(id){const m=ms.find(x=>x.id===id&&x.set);if(!m)return;bid=id;bl=[];$('hBx').textContent=m.title;$('bxQ').value=$('bxL').value='';$('bxG').innerHTML='';$('bxD').open=false;bmsg(sample?`${nm(kids(id).length)} in this set.`:FAIL.key);$('dBx').showModal()}
+const drawB=()=>$('bxG').innerHTML=bl.map((d,i)=>tile(d,i,d.all?'Adds the whole series':inBox(d)?'In this set':'')).join('');
+async function boxSearch(q){
+  const[a,c,p]=await Promise.all([search(q),tm('search/collection',{query:q}).catch(()=>({results:[]})),tm('search/person',{query:q,include_adult:'false'}).catch(()=>({results:[]}))]);
+  const out=(c.results||[]).filter(x=>x.name).slice(0,2).map(x=>({all:x.id,title:x.name,year:null,poster:okP(x.poster_path)?x.poster_path:''})),who=(p.results||[]).find(x=>x.known_for_department==='Directing'&&key(x.name).includes(key(q)));
+  let films=[];if(who&&key(q).length>3){const f=await tm(`person/${who.id}/movie_credits`).catch(()=>({crew:[]})),seen=new Set();films=(f.crew||[]).filter(x=>x.job==='Director'&&!seen.has(x.id)&&seen.add(x.id)&&(x.vote_count||0)>40).map(x=>hitOf(x,false)).filter(x=>x.title).sort((x,y)=>(x.year||9999)-(y.year||9999)).slice(0,40)}
+  const has=new Set(films.map(x=>x.id));return films.length?[...films,...a.filter(x=>x.tv||!has.has(x.id)).slice(0,6)]:[...out,...a];
+}
+$('bxQ').oninput=()=>{clearTimeout(bt);const q=$('bxQ').value.trim(),me=++bn;if(q.length<2){bl=[];return drawB()}bt=setTimeout(async()=>{bmsg('Searching.');try{const l=await boxSearch(q);if(me!==bn)return;bl=l;drawB();bmsg(l.length?'Tap to add. Tap again to take it back out.':'No matches. Check the spelling.')}catch(e){if(me===bn)bmsg(FAIL[e?.code]||'Search failed. Try again.')}},350)};
+async function intoBox(d,rdy){const b=ms.find(x=>x.id===bid),x=rdy||await details(d.id,d.tv);await put(col.doc().id,{title:x.title,format:fmt(b.format),loc:b.loc||'',lent:'',notes:'',seen:false,added:Date.now(),wish:!!b.wish,...merge({},x,true),box:bid,pos:kids(bid).reduce((n,k)=>Math.max(n,k.pos||0),0)+1})}
+$('bxG').onclick=async e=>{const b=e.target.closest('button'),d=b&&bl[b.dataset.i];if(!d||busy)return;
+  if(d.tv){bmsg('Loading the seasons.');try{const n=await pickTV(d,x=>intoBox(d,x),p=>kids(bid).some(m=>m.tm===d.id&&m.tv&&m.part===p));bmsg(`${n?`Added ${n}. `:''}${nm(kids(bid).length)} in this set.`)}catch(x){bmsg(FAIL[x?.code]||why(x))}return drawB()}
+  busy=true;
+  try{if(d.all){bmsg('Adding the series.');const j=await tm('collection/'+d.all),l=(j.parts||[]).map(x=>hitOf(x,false)).filter(x=>x.title&&x.year&&x.year<=new Date().getFullYear()).sort((x,y)=>x.year-y.year);let n=0;for(const x of l)if(!inBox(x)){await intoBox(x);n++}bmsg(`Added ${nm(n)}. ${nm(kids(bid).length)} in this set.`)}
+    else{const h=kids(bid).find(x=>x.tm===d.id&&!!x.tv===!!d.tv);if(h){await col.doc(h.id).delete();bmsg(`Took out ${d.title}. ${nm(kids(bid).length)} in this set.`)}else{bmsg(`Adding ${d.title}.`);await intoBox(d);navigator.vibrate?.(40);bmsg(`Added ${d.title}. ${nm(kids(bid).length)} in this set.`)}}
+  }catch(x){bmsg(FAIL[x?.code]||why(x))}busy=false;drawB()};
+$('bxA').onclick=async()=>{const l=$('bxL').value.split('\n').map(x=>x.replace(/^\s*(\d+[.)]|[-*•])\s+/,'').trim()).filter(Boolean).slice(0,60);if(!l.length||busy)return;busy=true;$('bxA').disabled=true;const no=[];let n=0;
+  for(const t of l){const m=t.match(/^(.*?)[\s,]*[(\[]((?:19|20)\d\d)[)\]]$/),q=m?m[1].trim():t,y=m?+m[2]:null;bmsg(`Adding ${q}.`);try{const d=(await search(q,y))[0];if(!d||!close(q,y,d)){no.push(t);continue}if(!inBox(d)){await intoBox(d);n++}}catch(e){if(e?.code!=='tmdb'){bmsg(FAIL[e?.code]||why(e));busy=false;$('bxA').disabled=false;return}no.push(t)}}
+  busy=false;$('bxA').disabled=false;$('bxL').value=no.join('\n');bmsg(`Added ${nm(n)}. ${nm(kids(bid).length)} in this set.`+(no.length?` No match for ${no.join(', ')}.`:''));drawB()};
+$('bxX').onclick=()=>$('dBx').close();
+$('mkBox').onclick=async()=>{const t=$('oTitle').value.trim();if(!t)return say('Type the name of the box set first.');if(busy)return;busy=true;const id=nid();try{await put(id,{title:t,set:true,det:1,format:$('bFmt').value,loc:$('bLoc').value.trim(),lent:'',notes:'',seen:false,added:Date.now(),wish:$('bWish').checked,steel:$('bSteel').checked,slip:$('bSlip').checked,year:null,genre:'',dir:[],cast:[],mins:null,plot:'',poster:''});$('oTitle').value='';sr=[];drawR();$('dAdd').close();openDet(id);openBox(id)}catch(e){say(why(e))}busy=false};
+/* swap the poster, or point to a different movie */
+let pm='',pl=[],pn=0;
+const pmsg=t=>$('poM').textContent=t;
+async function posters(){const me=++pn,m=ms.find(x=>x.id===S.edit);$('poG').innerHTML='';pl=[];if(!m)return;pmsg('Loading posters.');try{if(m.set){const own=m.tm?engl(await full(m.tm,m.tv)).slice(0,12):[];if(me!==pn)return;pl=[...new Set([...own,...kids(m.id).map(x=>x.poster).filter(okP)])].map(x=>({poster:x,title:''}));$('poG').innerHTML=pl.map((d,i)=>tile(d,i)).join('');return pmsg(pl.length?'Tap one to use it for the box set.':'Add movies to the set first, then pick one of their posters.')}let k=m.tm,tv=m.tv;if(!k){const h=(await search(m.title,m.year))[0];k=h?.id;tv=h?.tv}if(!k)return pmsg('No match. Use Find it first.');const p=engl(await full(k,tv)).slice(0,40);if(me!==pn)return;pl=[...(m.shops||[]).filter(okS).map(x=>({shop:x,title:'From the listing'})),...p.map(x=>({poster:x,title:''}))];$('poG').innerHTML=pl.map((d,i)=>tile(d,i)).join('');pmsg(pl.length>p.length?'Box art for your edition is first, then posters. Tap one to use it.':p.length?'English posters and ones with no text. Tap one to use it.':'No English posters for this one.')}catch(e){pmsg(FAIL[e?.code]||'Posters could not be loaded.')}}
+async function refind(){const me=++pn,q=$('poQ').value.trim();if(q.length<2)return;pmsg('Searching.');try{const l=await search(q);if(me!==pn)return;pl=l;$('poG').innerHTML=l.map((d,i)=>tile(d,i)).join('');pmsg(l.length?'Tap the right one. This replaces the title, details and poster.':'No matches.')}catch(e){pmsg(FAIL[e?.code]||'Search failed.')}}
+$('ePo').onclick=()=>{pm='poster';$('hPo').textContent='Choose poster';$('poL').hidden=true;$('dPo').showModal();posters()};
+$('eFx').onclick=()=>{pm='find';$('hPo').textContent='Find the right movie';$('poL').hidden=false;$('poQ').value=$('eTitle').value;$('poG').innerHTML='';$('dPo').showModal();refind()};
+$('poQ').oninput=()=>{clearTimeout(st);st=setTimeout(refind,350)};
+$('poG').onclick=async e=>{const b=e.target.closest('button'),d=b&&pl[b.dataset.i],id=S.edit,m=ms.find(x=>x.id===id);if(!d||!m||busy)return;busy=true;try{if(pm==='poster'){const{photo,shop,...y}=body(m);await put(id,d.shop?{...y,shop:d.shop}:{...y,poster:d.poster})}else{const x=await details(d.id,d.tv),{photo,part,hand,...y}=body(m),sp=d.tv?part||splitPart(m.title)?.part:null,z=partOf(x,sp);await put(id,{...merge(y,z,true),title:z.title})}$('dPo').close();busy=false;$('dEd').close();openEd(id);toast(pm==='poster'?'Poster changed':'Movie updated')}catch(x){pmsg(FAIL[x?.code]||why(x))}busy=false};
+function edArt(m){$('eNoP').hidden=!m.photo;$('eCam').textContent=m.photo?'Retake cover photo':'Take cover photo';$('eFx').hidden=!!m.set;$('eArt').innerHTML=art(m);$('ePo').disabled=$('eFx').disabled=!sample}
+$('fill').onclick=()=>fill(ms.filter(m=>!m.det).map(m=>m.id));
+
+/* detail page */
+function openDet(id){if(!ms.some(m=>m.id===id))return;S.det=id;detail();$('dDet').showModal();$('dDet').scrollTop=0}
+let dk='',lend=false;
+function detail(){
+  const m=ms.find(x=>x.id===S.det);if(!m){if($('dDet').open)$('dDet').close();return}
+  const k=JSON.stringify([m,filling,lend,m.set?kids(m.id):dad(m)?.title]);if(k===dk)return;dk=k;
+  $('dT').style.setProperty('--s',sky(m));
+  $('dT').innerHTML=`${art(m,true)}<h2>${E(m.title)}</h2>${m.ed?`<p class="edt">${E(m.ed)}</p>`:''}<p>${E([m.year,hm(m.mins),fmt(m.format)+(m.steel?' steelbook':'')+(m.slip?' with slipcover':'')].filter(Boolean).join(' · '))}</p>`;
+  const K=m.set?kids(m.id):[],P=dad(m);if(m.set){$('dT').querySelector('p:last-of-type').textContent=['Box set',nm(K.length),fmt(m.format)+(m.steel?' steelbook':'')+(m.slip?' with slipcover':'')].join(' · ')}
+  const ch=(t,d,l)=>l.length?`<h3>${t}</h3><div class="p">${l.map(v=>`<button data-d="${d}" data-v="${E(v)}">${E(v)}</button>`).join('')}</div>`:'',row=(a,b)=>b?`<dt>${a}</dt><dd>${E(b)}</dd>`:'';
+  const seenAll=m.set?K.length>0&&K.every(x=>x.seen):m.seen;
+  $('dB').innerHTML=`${m.wish?'<button class="go" data-a="own" style="width:100%">I bought it, move to my shelf</button>':`<div class="st" role="group" aria-label="My rating">${[1,2,3,4,5].map(i=>`<button data-r="${i}" class="${i<=(m.stars||0)?'y':''}" aria-label="${i} of 5">${STAR}</button>`).join('')}</div><div class="q"><button data-a="seen" class="${seenAll?'y':''}">${seenAll?'Watched':m.set?'Mark all watched':'Mark as watched'}</button><button data-a="${m.lent?'home':'lend'}">${m.lent?'It came back':'Lend it out'}</button></div>`}${lend&&!m.lent?'<label style="margin-top:12px">Who has it?<input id="lN" autocomplete="off"></label><button class="go" data-a="lent">Save loan</button>':''}${P?`<h3>Part of a box set</h3><div class="p"><button data-a="dad">${E(P.title)}</button></div>`:''}${m.set?`<h3>In this set</h3>${K.length?`<div class="pg">${K.map(x=>`<button data-k="${E(x.id)}"><span class="in">${art(x)}</span><span>${E(x.title)}<br><small>${E(x.year||'')}</small>${x.seen?'<br><span class="y">Watched</span>':''}</span></button>`).join('')}</div>`:'<p class="hint">Nothing in here yet. Add the movies that come in this set.</p>'}<button class="go" data-a="addk" style="width:100%">Add movies to this set</button>`:''}
+${m.set&&!m.plot?'':`<h3>${m.set?'About':'The story'}</h3><p>${E(m.plot)||(filling?'Filling this in now.':'No description yet.')}</p>`}${m.set?'':ch('Director','Director',names(m.dir))+ch('Cast','Actor',names(m.cast))+ch('Genre','Genre',genres(m))}
+<dl>${row('Lent to',m.lent)}${row('Shelf',m.loc)}${row('Notes',m.notes)}${row('Barcode',m.upc)}</dl>${m.set||P?'':'<button data-a="mk" style="width:100%">This is a box set</button>'}${m.set?`<button data-a="un" style="width:100%">Not a box set</button>`:''}${P?'<button data-a="out" style="width:100%">Take out of this set</button>':''}<button data-a="steel" style="width:100%;margin-top:8px" class="${m.steel?'sbt':''}">${m.steel?'Steelbook':'Mark as steelbook'}</button><button data-a="slip" style="width:100%;margin-top:8px" class="${m.slip?'spt':''}">${m.slip?'Has slipcover':'Add slipcover'}</button><div class="end"><button data-a="ref" class="l" ${m.set?'hidden':''} ${sample&&!filling?'':'disabled'}>Refresh details</button><button data-a="edit">Edit</button></div>`;
+}
+$('dDet').onclose=()=>{if($('dDet').open)return;S.det=null;dk='';lend=false};$('dX').onclick=()=>$('dDet').close();
+$('dB').onclick=async e=>{const b=e.target.closest('button'),m=ms.find(x=>x.id===S.det);if(!b||!m)return;const{a,r,d,v}=b.dataset;
+  if(d){$('dDet').close();S.by={d,v};S.f='All';S.q=$('q').value='';return go('movies')}
+  if(b.dataset.k){$('dDet').close();const k=b.dataset.k;return setTimeout(()=>openDet(k),0)}
+  if(a==='dad'){const k=m.box;$('dDet').close();return setTimeout(()=>openDet(k),0)}if(a==='addk')return openBox(m.id);
+  if(a==='mk'||a==='un'||a==='out'){if(busy)return;busy=true;try{
+    if(a==='mk'){await put(m.id,{...body(m),set:true,det:1,dir:[],cast:[],mins:null,seen:false});toast('Now a box set. Add the movies inside it.')}
+    else if(a==='un'){for(const x of kids(m.id)){const{box,pos,...y}=body(x);await put(x.id,y)}const{set,...y}=body(m);await put(m.id,y);toast('Back to a single movie. Anything inside it is now on your shelf by itself.')}
+    else{const{box,pos,...y}=body(m);await put(m.id,y);toast('Taken out of the set')}
+  }catch(x){toast(why(x))}busy=false;detail();if(a==='mk')openBox(m.id);return}
+  if(a==='edit'){const id=m.id;$('dDet').close();return openEd(id)}if(a==='lend'){lend=!lend;detail();return $('lN')?.focus()}if(a==='ref')return fill([m.id],true);
+  if(busy)return;const c=r?{stars:m.stars===+r?0:+r}:a==='steel'?{steel:!m.steel}:a==='slip'?{slip:!m.slip}:a==='seen'?{seen:!m.seen}:a==='own'?{wish:false,added:Date.now()}:a==='home'?{lent:''}:a==='lent'?{lent:$('lN').value.trim()}:null;if(!c||a==='lent'&&!c.lent)return;
+  busy=true;try{if(m.set&&a==='seen'){const K=kids(m.id),v=!(K.length&&K.every(x=>x.seen));for(const x of K)await put(x.id,{...body(x),seen:v})}else{await put(m.id,{...body(m),...c});if(m.set&&a==='own')for(const x of kids(m.id))await put(x.id,{...body(x),...c})}lend=false;if(a==='own')toast('Moved to your shelf')}catch(x){toast(why(x))}busy=false;detail()};
+$('wall').onclick=e=>{const b=e.target.closest('.c');if(!b)return;const i=b.dataset.id;if(!S.sel)return openDet(i);S.sel.has(i)?S.sel.delete(i):S.sel.add(i);b.classList.toggle('x');$('selN').textContent=S.sel.size+' selected'};
+
+/* edit */
+const EF={eTitle:'title',eEd:'ed',eYear:'year',eFmt:'format',eGenre:'genre',eLoc:'loc',eDir:'dir',eCast:'cast',eMins:'mins',ePlot:'plot',eLent:'lent',eNotes:'notes'};
+function openEd(id){const m=ms.find(x=>x.id===id);if(!m)return;S.edit=id;$('hEd').textContent='Edit movie';for(const i in EF)$(i).value=i==='eFmt'?fmt(m.format):i==='eDir'||i==='eCast'?names(m[EF[i]]).join(', '):m[EF[i]]??'';$('eSeen').checked=!!m.seen;$('eSteel').checked=!!m.steel;$('eSlip').checked=!!m.slip;edArt(m);$('dEd').showModal();$('dEd').scrollTop=0}
+$('dEd').onclose=()=>{if(!$('dEd').open)S.edit=null};
+$('fEd').oninput=()=>snap();
+$('fEd').onsubmit=async e=>{e.preventDefault();const m=ms.find(x=>x.id===S.edit),t=$('eTitle').value.trim();if(!m||!t||busy)return;busy=true;
+  const d={...body(m)};for(const i in EF)d[EF[i]]=$(i).value.trim();d.year=yr(d.year);d.mins=mn(d.mins);d.dir=names(d.dir);d.cast=names(d.cast);const mv=m.set?kids(m.id).filter(x=>fmt(x.format)!==d.format||(x.loc||'')===(m.loc||'')&&(m.loc||'')!==d.loc):[];d.seen=$('eSeen').checked;d.steel=$('eSteel').checked;d.slip=$('eSlip').checked;
+  try{await put(m.id,d);for(const x of mv)await put(x.id,{...body(x),format:d.format,loc:(x.loc||'')===(m.loc||'')?d.loc:x.loc||''});$('dEd').close();toast('Saved')}catch(x){toast(why(x));$('hEd').textContent='Not saved yet'}busy=false};
+$('del').onclick=async()=>{const m=ms.find(x=>x.id===S.edit);if(!m||busy)return;busy=true;const old=family([m.id]).map(i=>ms.find(x=>x.id===i));try{for(const x of old)await col.doc(x.id).delete();$('dEd').close();toast(`Deleted ${m.title}${old.length>1?` and the ${nm(old.length-1)} in it`:''}`,async()=>{try{for(const x of old)await put(x.id,body(x))}catch(e){toast(why(e))}})}catch(e){toast(why(e))}busy=false};
+
+/* backup */
+$('csv').onclick=async()=>{const c=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};
+  const t='\ufeff'+[['Title','Year','Format','Genre','Location','Lent to','Watched','Notes','Barcode','Director','Cast','Minutes','My rating','Wish list','Description','Type','Box set','Steelbook','Slipcover','Edition'],...ms.map(m=>[m.title,m.year,fmt(m.format),m.genre,m.loc,m.lent,m.seen?'Yes':'No',m.notes,m.upc,names(m.dir).join('; '),names(m.cast).join('; '),m.mins,m.stars||'',m.wish?'Yes':'No',m.plot,m.set?'Box set':'Movie',dad(m)?.title||'',m.steel?'Yes':'No',m.slip?'Yes':'No',m.ed])].map(r=>r.map(c).join(',')).join('\r\n');
+  saveFile('my-movies.csv',t,'text/csv')};
+
+function saveFile(n,t,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type}));a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),20000)}
+/* collection, kept on this device */
+const LS='my-movies';let D=new Map(),cb=null,bad=false;
+function load(){try{const j=JSON.parse(localStorage.getItem(LS)||'[]');D=new Map(j.map(m=>[m.id,m]));bad=false}catch{bad=true}}
+function keep(n){if(bad)throw{code:'storage'};try{localStorage.setItem(LS,JSON.stringify([...n.values()]))}catch{throw{code:'quota_exceeded'}}D=n;emit()}
+const emit=()=>{ms=[...D.values()].filter(m=>m&&typeof m.title==='string').map(m=>({...m}));ready=true;$('add').disabled=false;draw()};
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
+col={doc:(id=nid())=>({id,async set(d){const n=new Map(D);n.set(id,JSON.parse(JSON.stringify({...d,id})));keep(n)},async delete(){const n=new Map(D);n.delete(id);keep(n)}})};
+addEventListener('storage',e=>{if(e.key===LS){load();emit()}});
+function snap(){}
+$('bkY').onclick=()=>$('bkD').onclick();$('bkL').onclick=()=>{store('bkZ',String(fresh()+10));nag()};
+/* settings */
+const kmsg=t=>$('kM').textContent=t;
+function openSet(){$('kT').value=store('tmdb')||'';$('kU').value=store('helper')||'';$('kD').value=store('dkey')||'';kmsg('');$('bkM').textContent='';$('dSet').showModal()}
+$('gear').onclick=openSet;
+$('kS').onclick=async()=>{const k=$('kT').value.trim();let u=$('kU').value.trim();if(u&&!/^https?:\/\//.test(u))u='https://'+u;store('tmdb',k);store('helper',u);store('dkey',$('kD').value.trim());discOff=0;discErr='';asked.clear();$('kU').value=u;const out=[];kmsg('Testing.');sample=false;
+  if(k){try{await tm('configuration');sample=true;out.push('TMDB works.')}catch(e){out.push(e.code==='key'?'TMDB did not accept that key. Copy it again.':FAIL[e.code]||'TMDB test failed.')}}else out.push('No TMDB key yet, so posters are off.');
+  if(u){try{const z=await fetch(u+(u.includes('?')?'&':'?')+'ping=1'),j=await z.json();out.push(j.ok?'Barcode helper works.':'The barcode helper gave an odd answer.')}catch{out.push('The barcode helper did not answer. Check the address.')}}
+  if(store('dkey')){const l=await disc('883929638482');out.push(discErr||(l?'Disc database works.':'The disc database answered, but did not know the test disc.'))}
+  kmsg(out.join(' '));kick();draw();if(sample)fill(ms.filter(m=>!m.det).map(m=>m.id))};
+const b64=b=>new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(b)});
+$('bkD').onclick=async()=>{const d=new Date(),z=n=>String(n).padStart(2,'0'),photos={};let lost=0;for(const m of ms)if(m.photo){try{const b=await idb('readonly',o=>o.get(m.photo));if(b)photos[m.photo]=await b64(b);else lost++}catch{lost++}}
+  saveFile(`my-movies-backup-${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}.json`,JSON.stringify({app:'my-movies',version:2,movies:[...D.values()],photos},null,1),'application/json');store('bk',String(Date.now()));store('bkZ','');const t='Backup saved to your downloads. Keep a copy somewhere safe, like Google Drive.'+(lost?` ${lost} cover photo${lost===1?'':'s'} could not be included.`:'');$('bkM').textContent=t;if(!$('dSet').open)toast('Backup saved to your downloads');nag()};
+$('bkR').onclick=()=>$('bkF').click();
+$('bkF').onchange=async()=>{const f=$('bkF').files[0];$('bkF').value='';if(!f)return;try{const j=JSON.parse(await f.text()),l=Array.isArray(j)?j:j.movies;if(!Array.isArray(l))throw 0;
+  const n=new Map(D);let a=0,u=0;const pics=j.photos&&typeof j.photos==='object'?j.photos:{},okI=new Set();for(const x of l){const k=x?.photo,v=typeof k==='string'&&/^[\w-]{3,64}$/.test(k)&&Object.hasOwn(pics,k)?pics[k]:null;if(typeof v==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v)&&v.length<4e6)try{const w=atob(v.slice(v.indexOf(',')+1));await keepPhoto(new Blob([Uint8Array.from(w,c=>c.charCodeAt(0))],{type:v.slice(5,v.indexOf(';'))}),k);okI.add(k)}catch{}}
+  for(const x of l){if(!x||typeof x.title!=='string'||!x.title.trim())continue;const T=(v,k)=>typeof v==='string'?v.slice(0,k):'',id=typeof x.id==='string'&&/^[\w-]{3,64}$/.test(x.id)?x.id:nid();n.has(id)?u++:a++;
+    n.set(id,{id,title:x.title.trim().slice(0,200),year:yr(x.year),format:fmt(x.format),genre:T(x.genre,80),dir:names(x.dir),cast:names(x.cast),mins:mn(x.mins),plot:T(x.plot,900),loc:T(x.loc,120),lent:T(x.lent,120),notes:T(x.notes,2000),upc:T(x.upc,14),poster:okP(x.poster)?x.poster:'',...(typeof x.photo==='string'&&(okI.has(x.photo)||PH.has(x.photo))?{photo:x.photo}:{}),...(typeof x.part==='string'&&x.part?{part:x.part.slice(0,60)}:{}),...(x.hand?{hand:true}:{}),tm:Number.isInteger(x.tm)?x.tm:undefined,tv:!!x.tv,stars:x.stars>=1&&x.stars<=5?Math.round(x.stars):0,seen:!!x.seen,steel:!!x.steel,slip:!!x.slip,ed:T(x.ed,60),...(okS(x.shop)?{shop:x.shop}:{}),...(Array.isArray(x.shops)?{shops:x.shops.filter(okS).slice(0,6)}:{}),wish:!!x.wish,...(x.set?{set:true}:{}),...(typeof x.box==='string'&&/^[\w-]{3,64}$/.test(x.box)?{box:x.box,pos:Number(x.pos)||0}:{}),added:Number(x.added)||Date.now(),det:x.set||x.hand||x.det&&x.poster?1:undefined})}
+  bad=false;keep(n);$('bkM').textContent=`Restored ${a} new and updated ${u}.`;if(sample)fill(ms.filter(m=>!m.det).map(m=>m.id))}catch(e){$('bkM').textContent=e?.code?'There is no room left on this device.':"That file isn't a movie backup."}};
+/* start */
+try{const q=JSON.parse(store('scan')||'[]');if(Array.isArray(q))S.upc=q.filter(c=>typeof c==='string'&&/^\d{12,13}$/.test(c)).slice(0,300)}catch{}
+load();sample=!!store('tmdb');
+if(bad){$('empty').innerHTML='<h2>Something is wrong with the saved data</h2><p>Your collection could not be read. Restore your latest backup from Settings.</p>'}else{emit();loadPhotos()}
+$('note').textContent='Saved on this device. Back up from Settings.';
+navigator.storage?.persist?.().catch(()=>{});
+if(!sample&&!bad)openSet();
+}
+</script>
+</body>
+</html>
